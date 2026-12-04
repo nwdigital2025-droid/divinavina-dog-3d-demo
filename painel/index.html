@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Painel da loja — Divina Vina (demonstração)</title>
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton.ttf)}@font-face{font-family:Outfit;font-weight:400;src:url(../fonts/outfit-400.ttf)}@font-face{font-family:Outfit;font-weight:800;src:url(../fonts/outfit-800.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#170708;color:#fff6ea;font-family:Outfit,system-ui,sans-serif}
+header{background:#2a0d10;border-bottom:1px solid rgba(255,226,180,.14);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0}
+h1{font-family:Anton;font-weight:400;font-size:24px;margin:0;letter-spacing:.03em;text-transform:uppercase}h1 em{font-style:normal;color:#F8F800}
+.demo{background:#F8F800;color:#2a0d10;font-weight:800;font-size:12px;text-align:center;padding:6px;text-transform:uppercase;letter-spacing:.05em}
+.note{max-width:900px;margin:12px auto 0;padding:0 14px;color:#d6b9a6;font-size:13px}
+.cols{max-width:1100px;margin:12px auto;padding:0 14px;display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:900px){.cols{grid-template-columns:repeat(3,1fr)}}
+.col h2{font-family:Anton;font-weight:400;font-size:20px;margin:6px 0 8px;color:#F8F800;text-transform:uppercase}
+.o{background:#2f1114;border:1px solid rgba(255,226,180,.14);border-radius:16px;padding:12px;margin-bottom:10px}
+.o.novo{border-color:#E83038;box-shadow:0 0 0 2px rgba(232,48,56,.35);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(232,48,56,.1)}}
+.o .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.o .c{font-family:Anton;font-size:26px;color:#F8F800}.o .w{font-weight:800;font-size:17px}
+.o .t{color:#d6b9a6;font-size:12px}.o ul{margin:8px 0;padding:0;list-style:none}.o li{padding:3px 0;font-size:15px}.o li small{display:block;color:#ffd23f;font-size:13px}
+.o .tt{display:flex;justify-content:space-between;font-weight:800;border-top:1px dashed rgba(255,226,180,.25);padding-top:8px}
+.o button{width:100%;margin-top:10px;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:15px;background:#E83038;color:#fff}.o button.g{background:#4cd07a;color:#0a2a15}.o button.y{background:#F8F800;color:#2a0d10}
+.empty{color:#d6b9a6;font-size:14px;padding:10px 0}
+.clear{background:transparent;border:1px solid rgba(255,226,180,.3);color:#fff6ea;border-radius:10px;padding:8px 12px;font-weight:600}
+</style></head><body>
+<div class="demo">Painel local antigo · não recebe pedidos reais. Os pedidos agora são finalizados no Brendi da loja.</div>
+<header><h1>Divina Vina · <em>Painel de pedidos</em></h1><div><span id="cnt" style="color:#d6b9a6;margin-right:10px"></span><button class="clear" id="clr">Limpar pedidos</button></div></header>
+<p class="note">Numa versão real, os pedidos chegariam aqui de qualquer celular, com aviso sonoro. Nesta demonstração, o painel lê os pedidos que você fizer no cardápio <b>neste mesmo navegador</b>.</p>
+<div class="cols"><div class="col"><h2>Novos</h2><div id="c-novo"></div></div><div class="col"><h2>Em preparo</h2><div id="c-prep"></div></div><div class="col"><h2>Prontos / entregues</h2><div id="c-ok"></div></div></div>
+<script>
+(function(){
+var brl=function(n){return 'R$ '+n.toFixed(2).replace('.',',')};var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function get(){try{return JSON.parse(localStorage.getItem('dv_orders')||'[]')}catch(e){return []}}
+function set(a){localStorage.setItem('dv_orders',JSON.stringify(a))}
+var NEXT={novo:['Iniciar preparo','prep',''],prep:['Marcar como pronto','pronto','y'],pronto:['Entregue na mesa','entregue','g']};
+function card(o){var d=new Date(o.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});var nx=NEXT[o.status];
+ return '<div class="o '+(o.status==='novo'?'novo':'')+'"><div class="h"><span class="c">'+o.code+'</span><span class="w">'+esc(/^\d+$/.test(o.who)?'Mesa '+o.who:o.who)+'</span></div><div class="t">'+d+' · '+o.status.toUpperCase()+'</div><ul>'+o.items.map(function(i){return '<li><b>'+i.q+'x</b> '+esc(i.name)+(i.obs?'<small>⚠ '+esc(i.obs)+'</small>':'')+'</li>'}).join('')+(o.obs?'<li><small>Recado: '+esc(o.obs)+'</small></li>':'')+'</ul><div class="tt"><span>Total (cobrar no caixa)</span><span>'+brl(o.total)+'</span></div>'+(nx?'<button class="'+nx[2]+'" data-n="'+o.n+'" data-s="'+nx[1]+'">'+nx[0]+'</button>':'')+'</div>'}
+function draw(){var a=get().slice().reverse();var f=function(st){return a.filter(function(o){return st.indexOf(o.status)>=0})};
+ var set3=[['c-novo',['novo']],['c-prep',['prep']],['c-ok',['pronto','entregue']]];
+ set3.forEach(function(p){var l=f(p[1]);document.getElementById(p[0]).innerHTML=l.length?l.map(card).join(''):'<div class="empty">Nenhum pedido.</div>'});
+ document.getElementById('cnt').textContent=a.length+' pedido(s)'}
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(!b)return;var a=get();a.forEach(function(o){if(o.n==b.getAttribute('data-n'))o.status=b.getAttribute('data-s')});set(a);draw()});
+document.getElementById('clr').onclick=function(){if(confirm('Apagar os pedidos de demonstração deste navegador?')){set([]);draw()}};
+window.addEventListener('storage',draw);try{new BroadcastChannel('dv_orders').onmessage=draw}catch(e){}setInterval(draw,2000);draw();
+})();
+</script></body></html>

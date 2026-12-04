@@ -180,3 +180,15 @@ footer a{color:var(--yellow)}
 .brendi-i:hover{text-decoration:underline}
 .okmark.brendi{background:#F8F800;color:#2a0d10;font-size:34px;font-weight:800}
 .okmark.brendi span{line-height:1}
+
+/* Brendi order summary — near-straight corners */
+.resumo{text-align:left}
+.resumo h2{font-size:26px}
+.pedido-pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-family:"Courier New",ui-monospace,monospace;font-size:13.5px;line-height:1.45;background:#fffaf0;color:#2a1a14;border:1px solid #d8c4a8;border-radius:4px;padding:16px;margin:12px 0 0;text-align:left;max-width:100%;overflow-x:auto;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.btn-copy,.btn-brendi{width:100%;margin-top:12px;border:0;border-radius:4px;padding:15px 16px;font-size:17px;font-weight:800;display:block;text-align:center;text-decoration:none}
+.btn-copy{background:var(--yellow);color:#2a0d10;box-shadow:0 8px 20px rgba(248,248,0,.22)}
+.btn-copy.copied{background:var(--ok);color:#0a2a15;box-shadow:none}
+.btn-brendi{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(232,48,56,.3)}
+.resumo .hint-copy{color:var(--txt);font-size:14px;margin:12px 0 0;line-height:1.4}
+.resumo .rc-actions{max-width:none;margin-top:14px}
+.resumo .rc-actions button{border-radius:4px;border-color:rgba(255,226,180,.4);background:rgba(0,0,0,.28)}

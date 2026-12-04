@@ -71,7 +71,7 @@ function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(waText(
 function brendiItem(m){return BRENDI+'/produto/'+(m.slug||'')}
 function brendiUrl(){var ks=Object.keys(cart);return (ks.length===1&&byId[ks[0]].slug)?brendiItem(byId[ks[0]]):BRENDI}
 
-function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('on');$('#sheet').scrollTop=0;document.body.style.overflow='hidden';updBar()}
+function openSheet(html){var t=$('#toast');if(t)t.classList.remove('on');clearTimeout(tt);$('#sheet').innerHTML=html;$('#ov').classList.add('on');$('#sheet').scrollTop=0;document.body.style.overflow='hidden';updBar()}
 function closeSheet(){$('#ov').classList.remove('on');document.body.style.overflow='';updBar()}
 function cartHtml(){
   var ks=Object.keys(cart);
@@ -79,7 +79,7 @@ function cartHtml(){
   if(!ks.length)return h+'<div class="empty">Seu pedido está vazio.<br>Adicione itens do cardápio.</div><button class="go" data-close>Ver cardápio</button>';
   h+=ks.map(function(k){var c=cart[k],m=byId[k];
     return '<div class="line"><div class="r1"><span class="nm">'+esc(m.name)+'</span><span class="lp">'+brl(c.q*m.price)+'</span></div><div class="qty"><button data-cdec="'+k+'" aria-label="Tirar um">−</button><span>'+c.q+'</span><button data-cinc="'+k+'" aria-label="Mais um">+</button></div><textarea rows="1" data-obs="'+k+'" placeholder="Observação (ex.: sem cebola, molho à parte)">'+esc(c.obs||'')+'</textarea></div>'}).join('');
-  h+='<div class="tot"><span>Total estimado</span><span>'+brl(total())+'</span></div><p class="fine">O pedido, o pagamento e a cozinha ficam no cardápio Brendi que a Divina Vina já usa. Itens “a partir de” e adicionais são confirmados lá. Se você anotou uma observação, copie no Brendi.</p>';
+  h+='<div class="tot"><span>Total estimado</span><span>'+brl(total())+'</span></div><p class="fine">O Brendi não recebe este carrinho automaticamente. No próximo passo você copia o resumo, cola no campo de observação do Brendi e adiciona os mesmos itens para pagar. Esta página não envia o pedido sozinha. Itens “a partir de” e adicionais são confirmados no Brendi.</p>';
   h+='<a class="go" id="go" href="'+brendiUrl()+'" target="_blank" rel="noopener">Finalizar no Brendi</a>';
   h+='<div class="alt">Está longe da loja? <br><a class="wa" id="waCart" href="'+waLink()+'" target="_blank" rel="noopener">Pedir delivery pelo WhatsApp</a></div>';
   return h;
@@ -88,29 +88,85 @@ function openCart(){openSheet(cartHtml())}
 function rerenderCart(){var st=$('#sheet').scrollTop;$('#sheet').innerHTML=cartHtml();$('#sheet').scrollTop=st;updBar()}
 
 function nextNum(){var n=store.get('dv_seq',0)+1;store.set('dv_seq',n);return n}
+function itemLine(k){
+  var c=cart[k],m=byId[k];
+  var line=c.q*m.price;
+  var s=c.q+'x '+m.name;
+  if(m.from_) s+=' (a partir de '+brl(m.price)+' un.)';
+  else if(c.q>1) s+=' ('+brl(m.price)+' un.)';
+  s+=' — '+brl(line);
+  if(m.extra) s+='\n   '+m.extra;
+  if(c.obs&&String(c.obs).trim()) s+='\n   Obs: '+String(c.obs).trim();
+  return s;
+}
+function pedidoTxt(){
+  var ks=Object.keys(cart);
+  var t='Pedido Divina Vina (feito pelo cardápio 3D)\n\n';
+  ks.forEach(function(k){t+=itemLine(k)+'\n\n'});
+  t+='Total estimado: '+brl(total());
+  if(gobs&&String(gobs).trim()) t+='\nObs: '+String(gobs).trim();
+  return t+'\n';
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.setAttribute('aria-hidden','true');
+  ta.style.cssText='position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;box-shadow:none;background:transparent;opacity:0.01;z-index:120';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{ta.setSelectionRange(0,text.length)}catch(e){}
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+  if(!ok){
+    var pre=$('#pedidoTxt');
+    if(pre){
+      try{
+        var r=document.createRange();r.selectNodeContents(pre);
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        ok=document.execCommand('copy');
+        sel.removeAllRanges();
+      }catch(e2){}
+    }
+  }
+  return !!ok;
+}
+var copyT;
+function markCopied(ok){
+  var b=$('#copyPedido');
+  if(b){
+    b.textContent=ok?'Copiado!':'Não foi possível copiar';
+    b.classList.toggle('copied',!!ok);
+    b.setAttribute('aria-live','polite');
+  }
+  clearTimeout(copyT);
+  copyT=setTimeout(function(){if(b){b.textContent='Copiar pedido';b.classList.remove('copied')}},2200);
+  return ok;
+}
+function copyPedidoTxt(){
+  var text=pedidoTxt();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){markCopied(true)}).catch(function(){markCopied(fallbackCopy(text))});
+    return;
+  }
+  markCopied(fallbackCopy(text));
+}
 function place(e){
   if(e) e.preventDefault();
-  var url=brendiUrl();
-  openSheet(handoffHtml(url));
-  try{window.open(url,'_blank','noopener')}catch(err){}
+  openSheet(resumoHtml());
 }
-function handoffHtml(url){
-  var ks=Object.keys(cart);
-  var one=ks.length===1;
-  var h='<div class="receipt-wrap"><div class="okmark brendi"><span>→</span></div><h2>Agora é no Brendi</h2>';
-  h+='<p class="fine" style="font-size:15px">'+(one
-    ? 'Vamos abrir a página deste lanche no cardápio da loja. Lá você confirma a quantidade, os adicionais e o pagamento. A cozinha só recebe o pedido quando ele entra no Brendi.'
-    : 'O Brendi não leva o carrinho inteiro de uma vez. Abra o cardápio da loja e adicione os itens abaixo. A cozinha e o pagamento ficam no sistema Brendi que eles já usam.')+'</p>';
-  h+='<div class="ticket"><div class="tl">SEU PEDIDO NESTA DEMO</div>';
-  ks.forEach(function(k){var c=cart[k],m=byId[k];
-    h+='<div class="li"><span>'+c.q+'x '+esc(m.name)+(c.obs?'<small>Obs.: '+esc(c.obs)+' — copie no Brendi</small>':'')+'</span><span>'+brl(c.q*m.price)+'</span></div>';
-  });
-  h+='<div class="tt"><span>TOTAL ESTIMADO</span><span>'+brl(total())+'</span></div>';
-  h+='<div class="pay">Pagamento e cozinha no Brendi</div>';
-  h+='<div class="dm">Demonstração da NW Digital · o pedido só vale depois que você concluir no Brendi</div></div>';
-  h+='<a class="go" href="'+url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:16px">Abrir o Brendi</a>';
-  h+='<div class="rc-actions"><button data-close>Voltar ao cardápio</button></div>';
-  h+='<div class="alt">Está longe da loja? <br><a class="wa" href="'+waLink()+'" target="_blank" rel="noopener">Pedir delivery pelo WhatsApp</a></div></div>';
+function resumoHtml(){
+  var url=brendiUrl();
+  var h='<div class="resumo"><div class="sh-top"><h2>Copie o pedido</h2><button class="x" data-close aria-label="Fechar">✕</button></div>';
+  h+='<pre class="pedido-pre" id="pedidoTxt">'+esc(pedidoTxt())+'</pre>';
+  h+='<button type="button" class="btn-copy" id="copyPedido">Copiar pedido</button>';
+  h+='<p class="hint-copy">Cole este resumo no campo de observação do Brendi e adicione os mesmos itens lá para pagar.</p>';
+  h+='<a class="btn-brendi" id="openBrendi" href="'+url+'" target="_blank" rel="noopener">Abrir o Brendi</a>';
+  h+='<p class="fine">Esta página não envia o pedido sozinha. O Brendi não recebe o carrinho automaticamente: cole o resumo no campo de observação e adicione os mesmos itens lá. O pagamento e a cozinha só entram no sistema da loja quando você conclui o pedido no Brendi. Itens “a partir de” e adicionais são confirmados lá.</p>';
+  h+='<div class="rc-actions"><button type="button" data-backcart>Voltar ao pedido</button></div>';
+  h+='<div class="alt">Está longe da loja? <br><a class="wa" id="waCart" href="'+waLink()+'" target="_blank" rel="noopener">Pedir delivery pelo WhatsApp</a></div></div>';
   return h;
 }
 
@@ -122,7 +178,10 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-cinc')){inc(t.getAttribute('data-cinc'));rerenderCart();return}
   if(t.hasAttribute('data-cdec')){dec(t.getAttribute('data-cdec'));if(!Object.keys(cart).length)rerenderCart();else rerenderCart();return}
   if(t.hasAttribute('data-close')){closeSheet();if(t.hasAttribute('data-top'))window.scrollTo({top:0,behavior:'smooth'});return}
+  if(t.hasAttribute('data-backcart')){openCart();return}
   if(t.id==='go'){place(e);return}
+  if(t.id==='copyPedido'){e.preventDefault();copyPedidoTxt();return}
+  if(t.id==='openBrendi'){try{fallbackCopy(pedidoTxt())}catch(err){}copyPedidoTxt();try{var w=window.open(t.href,'_blank','noopener');if(w)e.preventDefault()}catch(err){}return}
   if(t.id==='cartTop'||t.id==='cartbar'){openCart();return}
 });
 document.addEventListener('input',function(e){

@@ -24,23 +24,12 @@ $('#footInfo').innerHTML=
   '<dt>WhatsApp</dt><dd><a href="https://wa.me/'+INFO.wa+'" target="_blank" rel="noopener">'+esc(INFO.waIntl)+'</a></dd>'+
   '<dt>Instagram</dt><dd><a href="https://www.instagram.com/'+INFO.instagram+'/" target="_blank" rel="noopener">@'+esc(INFO.instagram)+'</a></dd>';
 
-/* ---------- 3D (modelos de exemplo já existentes) ---------- */
-var M3={
- trad:{src:'media/models/tradicional_scan.glb',ios:'media/usdz/tradicional_scan.usdz',poster:'media/img/poster-tradicional.jpg',orbit:'30deg 62deg 112%',alt:'Modelo 3D de exemplo de um cachorro-quente',note:'Modelo de exemplo (pão com salsicha escaneado por terceiros). Não é o lanche real; na versão final, vira o 3D do lanche da casa.'},
- esp:{src:'media/models/especial25.glb',ios:'media/usdz/especial25.usdz',poster:'media/img/poster-especial25.jpg',orbit:'20deg 68deg 140%',alt:'Modelo 3D de exemplo de um lanche em pão comprido',note:'Modelo de exemplo (sanduíche de pão comprido escaneado por terceiros). Não é o lanche real; na versão final, vira o 3D do lanche da casa.'},
- xbacon:{src:'media/models/xbacon.glb',ios:'media/usdz/xbacon.usdz',poster:'media/img/poster-xbacon.jpg',orbit:'30deg 68deg 112%',alt:'Modelo 3D de exemplo de um hambúrguer',note:'Modelo de exemplo (hambúrguer escaneado por terceiros). Não é o lanche real; na versão final, vira o 3D do lanche da casa.'}
-};
-var HERO=MENU.filter(function(m){return m.model});
+/* ---------- controles ---------- */
 
 function addCtl(m){
   var q=cart[m.id]?cart[m.id].q:0;
   return q?'<div class="stepper"><button type="button" data-dec="'+m.id+'" aria-label="Tirar um">−</button><span>'+q+'</span><button type="button" data-inc="'+m.id+'" aria-label="Mais um">+</button></div>'
           :'<button type="button" class="add" data-inc="'+m.id+'" aria-label="Adicionar '+esc(label(m))+'">Adicionar</button>';
-}
-function renderRail(){
-  $('#rail').innerHTML=HERO.map(function(m){var c=M3[m.model];
-    return '<article class="c3" id="d-'+m.model+'"><div class="stage"><model-viewer src="'+c.src+'" ios-src="'+c.ios+'" poster="'+c.poster+'" alt="'+c.alt+'" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="16deg" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.8" camera-orbit="'+c.orbit+'" min-camera-orbit="auto auto 100%" max-camera-orbit="auto auto 230%" field-of-view="30deg" interaction-prompt="none" loading="lazy" reveal="auto"><button slot="ar-button" class="ar-btn" type="button">Ver na mesa</button></model-viewer><span class="tag3d">3D</span><span class="hint">Gire com o dedo</span></div>'+
-    '<div class="info"><h3>'+esc(m.name)+'</h3>'+(m.por?'<div class="por">'+esc(m.por)+'</div>':'')+'<div class="price">'+brl(m.price)+'</div><div data-ctl="'+m.id+'">'+addCtl(m)+'</div><a class="go-item" href="#it-'+m.id+'">Ver no cardápio</a><p class="model-note">'+c.note+'</p></div></article>'}).join('');
 }
 
 /* ---------- cardápio ---------- */
@@ -52,7 +41,7 @@ function grpId(c,g){return 'g-'+slug(c.name)+'-'+slug(g.por||'hamburguer')}
 function itemHtml(m){
   var d=isDrink(m);
   return '<article class="it'+(d?' drink':'')+'" id="it-'+m.id+'"><button type="button" class="ph" data-open="'+m.id+'" aria-label="Ver foto de '+esc(label(m))+'"><img src="'+photo(m,1)+'" alt="'+esc(label(m))+'" loading="lazy" decoding="async" width="104" height="104"></button>'+
-    '<div class="mid"><h3 data-open="'+m.id+'" role="button" tabindex="0">'+esc(m.name)+(m.model?'<a class="b3d" href="#d-'+m.model+'">3D</a>':'')+'</h3>'+
+    '<div class="mid"><h3 data-open="'+m.id+'" role="button" tabindex="0">'+esc(m.name)+'</h3>'+
     (m.desc?'<p class="desc">'+esc(m.desc)+'</p>':'')+
     '<div class="buy"><span class="price">'+brl(m.price)+'</span><div data-ctl="'+m.id+'">'+addCtl(m)+'</div></div></div></article>';
 }
@@ -60,7 +49,7 @@ function renderMenu(){
   $('#menu').innerHTML=CATS.map(function(c){
     return '<section class="cat" id="cat-'+slug(c.name)+'"><h2>'+esc(c.name)+'</h2>'+c.groups.map(function(g){
       return '<div class="grp" id="'+grpId(c,g)+'"><h3>'+esc(grpTitle(c,g))+'</h3><div class="items">'+g.items.map(itemHtml).join('')+'</div></div>'}).join('')+'</section>'}).join('');
-  var chips=[{href:'#em3d',t:'Em 3D',id:'em3d'}];
+  var chips=[];
   CATS.forEach(function(c){
     if(c.groups.length<=3)c.groups.forEach(function(g){chips.push({href:'#'+grpId(c,g),t:(g.por?c.name+' '+g.por:grpTitle(c,g)),id:grpId(c,g)})});
     else chips.push({href:'#cat-'+slug(c.name),t:c.name,id:'cat-'+slug(c.name)});
@@ -90,7 +79,7 @@ function dec(id){if(!cart[id])return;cart[id].q--;if(cart[id].q<=0)delete cart[i
 /* ---------- mensagem do WhatsApp ---------- */
 function waText(){
   var ks=Object.keys(cart);
-  var t='*Pedido Divina Vina* (feito pelo cardápio 3D)\n\n*Itens*\n';
+  var t='*Pedido Divina Vina* (feito pelo cardápio digital)\n\n*Itens*\n';
   ks.forEach(function(k){var c=cart[k],m=byId[k];
     t+=c.q+'x '+label(m)+' — '+brl(c.q*m.price)+(c.q>1?' ('+brl(m.price)+' cada)':'')+'\n';
     if(c.obs&&String(c.obs).trim())t+='   Obs: '+String(c.obs).trim().replace(/\s*\n\s*/g,' ')+'\n';
@@ -178,5 +167,17 @@ function onScroll(){
 window.addEventListener('scroll',function(){if(tk)return;tk=setTimeout(function(){tk=0;onScroll()},120)},{passive:true});
 
 /* ---------- init ---------- */
-renderRail();renderMenu();updBar();
+renderMenu();updBar();
+
+/* ---------- intro ---------- */
+(function(){
+  var it=$('#intro');if(!it)return;
+  if(document.documentElement.className.indexOf('no-intro')>=0){it.remove();return}
+  document.body.style.overflow='hidden';
+  var done=false;
+  function end(){if(done)return;done=true;try{sessionStorage.setItem('dvv_intro','1')}catch(e){}
+    it.classList.add('out');document.body.style.overflow='';setTimeout(function(){it.remove()},500)}
+  it.addEventListener('click',end);
+  if(!/[?&]hold=1/.test(location.search))setTimeout(end,2400);
+})();
 })();

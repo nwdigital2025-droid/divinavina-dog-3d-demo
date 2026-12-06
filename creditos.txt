@@ -1,13 +1,7 @@
-Divina Vina — Cardápio 3D (DEMONSTRAÇÃO)
-Créditos dos modelos 3D usados nesta demonstração. Os modelos são de exemplo e NÃO representam os lanches reais da Divina Vina.
-Licença: Creative Commons Atribuição 4.0 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
-Modificações feitas pela NW Digital: reposicionamento, escala para o tamanho aproximado do lanche, redução de polígonos, compressão Draco, redução de texturas e conversão para USDZ.
+Créditos dos modelos 3D — Divina Vina
+Modelos de exemplo (NÃO são os lanches reais). Licença CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Modificações pela NW Digital: reposicionamento, escala, redução de polígonos, compressão Draco, redução de texturas e conversão para USDZ.
 
-Divino Tradicional (modelo de exemplo)
-  "Hotdog lowpoly (7k tris) 3D scan" por Xeverian — https://sketchfab.com/3d-models/hotdog-lowpoly-7k-tris-3d-scan-091345bcc34f4e95a85843e551eadbe7 — CC BY 4.0
-
-Divino Super Especial da Casa 25 cm (modelo de exemplo)
-  "Sub Mid Poly" por Spenser C Dickerson (sdimaging) — https://sketchfab.com/3d-models/sub-mid-poly-a075f9b382f24e4e85363a3af97fe0a9 — CC BY 4.0
-
-X Bacon (modelo de exemplo)
-  "8K Burger to make you hungry" por P_4_N_D_A — https://sketchfab.com/3d-models/8k-burger-to-make-you-hungry-a9eb6f56e0014fd5bd36541eff411fe5 — CC BY 4.0
+Tradicional: "Hotdog lowpoly (7k tris) 3D scan" por Xeverian — https://sketchfab.com/3d-models/hotdog-lowpoly-7k-tris-3d-scan-091345bcc34f4e95a85843e551eadbe7
+Dogão divina vina 25cm: "Sub Mid Poly" por Spenser C Dickerson (sdimaging) — https://sketchfab.com/3d-models/sub-mid-poly-a075f9b382f24e4e85363a3af97fe0a9
+Hambúrguer salada: "8K Burger to make you hungry" por P_4_N_D_A — https://sketchfab.com/3d-models/8k-burger-to-make-you-hungry-a9eb6f56e0014fd5bd36541eff411fe5

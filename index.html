@@ -4,88 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#2a0d10">
-<title>Divina Vina — Cardápio 3D (demonstração)</title>
-<meta name="description" content="Demonstração de cardápio em 3D com pedido direto da mesa para a Divina Vina. Modelos de exemplo.">
-<link rel="icon" href="media/img/ig-profile-150.jpg">
-<link rel="stylesheet" href="styles.css?v=20261204c">
+<meta name="theme-color" content="#551029">
+<title>Divina Vina — Cardápio</title>
+<meta name="description" content="Cardápio da Divina Vina com fotos, 3D e pedido pelo WhatsApp.">
+<link rel="icon" type="image/png" href="logo/icon-256.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="preload" href="fonts/playfair.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261206a">
 <script type="module" src="vendor/model-viewer.min.js"></script>
 </head>
 <body>
 
-<div id="splash" role="dialog" aria-label="Abertura">
-  <div class="rays"></div>
-  <button class="sp-skip" id="skip">Pular ▸</button>
-  <div class="sp-stage">
-    <svg viewBox="0 0 340 280" aria-hidden="true">
-      <defs>
-        <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b25a"/><stop offset="1" stop-color="#c97d2c"/></linearGradient>
-        <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2563d"/><stop offset="1" stop-color="#a82a1c"/></linearGradient>
-        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c474"/><stop offset="1" stop-color="#d98f3a"/></linearGradient>
-      </defs>
-      <g class="sp-all">
-        <g class="halo"><ellipse cx="170" cy="52" rx="74" ry="17" fill="none" stroke="#2a0d10" stroke-width="16"/><ellipse cx="170" cy="52" rx="74" ry="17" fill="none" stroke="#F8F800" stroke-width="10"/></g>
-        <g class="bun-b"><rect x="30" y="112" width="280" height="112" rx="56" fill="url(#gb)"/></g>
-        <g class="sausage"><rect x="16" y="124" width="308" height="54" rx="27" fill="url(#gs)"/><rect x="34" y="132" width="250" height="8" rx="4" fill="#fff" opacity=".28"/></g>
-        <path class="mustard" d="M40 152 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#F8F800" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        <g class="bun-t"><rect x="30" y="158" width="280" height="66" rx="33" fill="url(#gf)"/><rect x="48" y="168" width="150" height="7" rx="3.5" fill="#fff" opacity=".3"/></g>
-        <path class="spark" d="M300 70 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" fill="#F8F800"/>
-        <path class="spark" d="M38 92 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#fff6ea"/>
-        <path class="spark" d="M262 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#E83038"/>
-      </g>
-    </svg>
-  </div>
-  <div class="sp-logo"><img src="media/img/logo-wordmark.png" alt="Divina Vina"></div>
-  <div class="sp-tag">Cardápio em 3D</div>
-  <div class="sp-demo">Demonstração</div>
-  <div class="sp-bar"></div>
-</div>
-
-<div class="demo-bar">Demonstração · modelos 3D de exemplo · nenhum pedido é real</div>
+<div class="topstrip" id="topstrip"></div>
 
 <header class="top">
   <div class="top-in">
-    <img src="media/img/logo-wordmark.png" alt="Divina Vina">
-    <button class="cart-btn" id="cartTop" aria-label="Abrir pedido">🧺 Pedido <b id="cartCount">0</b></button>
+    <a class="brand" href="#topo" aria-label="Divina Vina"><img src="logo/logo-420.png" alt="Divina Vina" width="420" height="231"></a>
+    <button class="cart-btn" id="cartTop" type="button" aria-label="Abrir pedido">Pedido <b id="cartCount">0</b></button>
   </div>
-  <nav class="chips" id="chips"></nav>
+  <nav class="chips" id="chips" aria-label="Seções do cardápio"></nav>
 </header>
 
-<section class="hero">
-  <h1>Veja em 3D.<br><em>Finalize no Brendi.</em></h1>
-  <p>Gire o lanche, monte o pedido aqui e toque em <b>Finalizar no Brendi</b>. O pagamento e a cozinha passam pelo cardápio digital que a loja já usa.</p>
-  <div class="steps"><span class="step"><i>1</i>Escolha</span><span class="step"><i>2</i>Revise o pedido</span><span class="step"><i>3</i>Finalize no Brendi</span></div>
-  <br><a class="cta" href="#destaques">Ver o cardápio ▾</a>
+<section class="hero" id="topo">
+  <img class="hero-logo" src="logo/logo-900.png" alt="Divina Vina" width="900" height="494">
+  <p class="hero-kicker">Cardápio</p>
+  <p class="hero-info" id="heroInfo"></p>
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="#menu">Ver o cardápio</a>
+    <a class="btn btn-line" href="#em3d">Ver em 3D</a>
+  </div>
 </section>
 
-<main>
-  <section class="sec" id="destaques">
-    <h2>Veja antes de pedir</h2>
-    <p class="sub">Gire com o dedo. Toque em “Ver na mesa” para ver o lanche em tamanho real pela câmera do celular.</p>
+<section class="sec3d" id="em3d">
+  <div class="wrap">
+    <h2>Veja em 3D</h2>
+    <p class="sub">Gire com o dedo. “Ver na mesa” mostra o lanche em tamanho real pela câmera do celular.</p>
     <div class="rail" id="rail"></div>
-  </section>
-
-  <div id="menu"></div>
-
-  <div class="delivery">
-    <p><b>Não está na loja?</b> Para delivery, o pedido é feito pelo WhatsApp. Esta opção é separada do pedido da mesa.</p>
-    <a class="wa" id="waFoot" href="#" target="_blank" rel="noopener">Pedir delivery pelo WhatsApp</a>
   </div>
+</section>
 
-  <div class="warn"><b>Importante:</b> esta página é uma demonstração criada pela NW Digital. Os nomes, descrições e preços foram copiados do cardápio público da Divina Vina (consultado em 02/12/2026) e podem ter mudado. Os modelos 3D são de exemplo, escaneados por terceiros; na versão final cada lanche é escaneado a partir do lanche real. Itens “a partir de” podem ter adicionais, confirmados no Brendi. Para pedir de verdade, toque em <b>Finalizar no Brendi</b>, copie o resumo do pedido, cole no campo de observação do Brendi e adicione os mesmos itens lá para pagar. O pagamento e a cozinha ficam no sistema que a loja já usa. Esta página não envia o pedido sozinha, e o Brendi não recebe o carrinho automaticamente.</div>
-</main>
+<main class="wrap" id="menu"></main>
 
-<footer>
-  <p><b>Divina Vina</b> · R. João Dembinski, 689, Cidade Industrial de Curitiba, Curitiba/PR · Todos os dias, 19h às 23h30 · WhatsApp (41) 99633-1172 · <a href="https://www.instagram.com/divinavina_dog/" rel="noopener">@divinavina_dog</a></p>
-  <p>Demonstração produzida por NW Digital. Logo e nome pertencem à Divina Vina. · <a href="creditos.html">Créditos dos modelos 3D</a></p>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="logo/logo-420.png" alt="Divina Vina" width="420" height="231" class="foot-logo">
+    <dl id="footInfo"></dl>
+    <p class="fine-foot">Pedidos feitos aqui abrem o WhatsApp da Divina Vina com a mensagem pronta. Pagamento e taxa de entrega: a combinar no WhatsApp.</p>
+    <p class="fine-foot">Site produzido pela NW Digital · <a href="creditos.html">Créditos dos modelos 3D</a></p>
+  </div>
 </footer>
 
-<button class="cartbar" id="cartbar"><span id="cbTxt">Ver pedido</span><span id="cbTot">R$ 0,00</span></button>
+<button class="cartbar" id="cartbar" type="button"><span id="cbTxt">Ver pedido</span><span id="cbTot">R$ 0,00</span></button>
 
 <div class="overlay" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="menu-data.js"></script>
-<script src="app.js?v=20261204c"></script>
+<script src="menu-data.js?v=20261206a"></script>
+<script src="app.js?v=20261206a"></script>
 </body>
 </html>

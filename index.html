@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="logo/icon-256.png">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <link rel="preload" href="fonts/playfair.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261206c">
+<link rel="stylesheet" href="styles.css?v=20261206d">
 </head>
 <body>
 <div id="splash" role="dialog" aria-label="Abertura">
@@ -41,7 +41,7 @@
   <div class="sp-bar"></div>
 </div>
 
-<div class="topstrip" id="topstrip"></div>
+<aside class="topstrip" id="topstrip" aria-label="Horário de funcionamento"></aside>
 
 <header class="top">
   <div class="top-in">
@@ -51,15 +51,17 @@
   <nav class="chips" id="chips" aria-label="Seções do cardápio"></nav>
 </header>
 
-<section class="hero" id="topo">
+<section class="hero" id="topo" aria-label="Divina Vina">
   <img class="hero-logo" src="logo/logo-900.png" alt="Divina Vina" width="900" height="494">
-  <p class="hero-kicker">Cardápio</p>
+  <h1 class="hero-kicker">Cardápio</h1>
   <p class="hero-info" id="heroInfo"></p>
   <div class="hero-cta">
     <a class="btn btn-solid" href="#menu">Ver o cardápio</a>
   </div>
 </section>
 
+
+<div id="feat"></div>
 
 <main class="wrap" id="menu"></main>
 
@@ -77,7 +79,7 @@
 <div class="overlay" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="menu-data.js?v=20261206c"></script>
-<script src="app.js?v=20261206c"></script>
+<script src="menu-data.js?v=20261206d"></script>
+<script src="app.js?v=20261206d"></script>
 </body>
 </html>

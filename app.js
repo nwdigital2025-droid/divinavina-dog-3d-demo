@@ -43,7 +43,7 @@ var CHEV={l:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" 
 function cardHtml(m,i,n){
   var d=isDrink(m);
   return '<div class="cv-card'+(d?' drink':'')+'" id="it-'+m.id+'" role="group" aria-roledescription="item" aria-label="'+(i+1)+' de '+n+'">'+
-    '<button type="button" class="cv-ph" data-open="'+m.id+'" aria-label="Ver detalhes de '+esc(label(m))+'"><img src="'+photo(m,d)+'" alt="" loading="lazy" decoding="async" width="'+(d?336:1000)+'" height="'+(d?420:800)+'"></button>'+
+    '<button type="button" class="cv-ph" data-open="'+m.id+'" aria-label="Ver detalhes de '+esc(label(m))+(m.model?' (com 3D)':'')+'"><img src="'+photo(m,d)+'" alt="" loading="lazy" decoding="async" width="'+(d?336:1000)+'" height="'+(d?420:800)+'">'+(m.model?'<span class="b3d" aria-hidden="true">3D</span>':'')+'</button>'+
     '<div class="cv-body"><h4 class="cv-name"><button type="button" data-open="'+m.id+'">'+esc(m.name)+'</button></h4>'+
     (m.desc?'<p class="cv-desc" data-open="'+m.id+'">'+esc(m.desc)+'</p>':'')+
     '<div class="buy"><span class="price">'+brl(m.price)+'</span><div data-ctl="'+m.id+'">'+addCtl(m)+'</div></div></div></div>';
@@ -63,7 +63,7 @@ function groupHtml(c,g,isFirst,light){
 function featHtml(m){
   return '<section class="feat" aria-labelledby="featT"><div class="feat-in"><p class="feat-k" id="featT">Destaque da casa</p>'+
     '<article class="feat-card" id="it-f'+m.id+'">'+
-    '<button type="button" class="feat-ph" data-open="'+m.id+'" aria-label="Ver detalhes de '+esc(label(m))+'"><img src="'+photo(m)+'" alt="" decoding="async" loading="lazy" width="1000" height="755"></button>'+
+    '<button type="button" class="feat-ph" data-open="'+m.id+'" aria-label="Ver detalhes de '+esc(label(m))+'"><img src="'+photo(m)+'" alt="" decoding="async" loading="lazy" width="1000" height="755">'+(m.model?'<span class="b3d" aria-hidden="true">3D</span>':'')+'</button>'+
     '<div class="feat-body"><h2><button type="button" data-open="'+m.id+'">'+esc(m.name)+'</button></h2>'+(m.por?'<div class="por">'+esc(m.por)+'</div>':'')+
     (m.desc?'<p class="desc">'+esc(m.desc)+'</p>':'')+
     '<div class="buy"><span class="price">'+brl(m.price)+'</span><div data-ctl="'+m.id+'">'+addCtl(m)+'</div></div></div></article></div></section>';
@@ -202,7 +202,8 @@ function detCta(){
 function detailHtml(m){
   var d=isDrink(m),inCart=!!cart[m.id];
   return '<div class="det"><div class="det-bar"><button class="x det-x" type="button" data-close aria-label="Fechar">✕</button></div>'+
-    '<img class="det-img'+(d?' contain':'')+'" src="'+photo(m)+'" alt="'+esc(label(m))+'" width="'+(d?800:1000)+'" height="'+(d?1000:800)+'">'+
+    '<div class="det-media" id="detMedia"><img class="det-img'+(d?' contain':'')+'" src="'+photo(m)+'" alt="'+esc(label(m))+'" width="'+(d?800:1000)+'" height="'+(d?1000:800)+'">'+
+    (m.model?'<button type="button" class="det-3d" data-3d="'+m.id+'" aria-pressed="false">Ver em 3D</button>':'')+'</div>'+
     '<div class="det-in"><h2>'+esc(m.name)+'</h2>'+(m.por?'<div class="por">'+esc(m.por)+'</div>':'')+
     (m.desc?'<p class="desc">'+esc(m.desc)+'</p>':'')+
     '<div class="det-price"><span class="price">'+brl(m.price)+'</span>'+'</div>'+
@@ -214,9 +215,46 @@ function detailHtml(m){
 }
 function openDetail(id){var m=byId[id],c=cart[id];det={id:id,q:c?c.q:1,obs:c?(c.obs||''):''};openSheet(detailHtml(m),'detail',label(m))}
 
+/* ---------- 3D (carrega só quando o cliente toca em "Ver em 3D") ---------- */
+var MVP=null;
+function loadMV(){
+  if(MVP)return MVP;
+  MVP=new Promise(function(ok,fail){
+    window.ModelViewerElement={dracoDecoderLocation:new URL('vendor/draco/',location.href).href};
+    var s=document.createElement('script');s.type='module';s.src='vendor/model-viewer.min.js?v=20261207';
+    s.onerror=function(){MVP=null;fail()};
+    s.onload=function(){customElements.whenDefined('model-viewer').then(ok)};
+    document.head.appendChild(s);
+  });
+  return MVP;
+}
+function toggle3d(btn){
+  var m=byId[btn.getAttribute('data-3d')],box=$('#detMedia'),cur=box.querySelector('model-viewer'),img=box.querySelector('img');
+  if(cur){cur.remove();var l=box.querySelector('.mv-load');if(l)l.remove();img.hidden=false;btn.textContent='Ver em 3D';btn.setAttribute('aria-pressed','false');return}
+  btn.textContent='Carregando 3D…';btn.disabled=true;
+  loadMV().then(function(){
+    if(!box.isConnected)return;
+    var mv=document.createElement('model-viewer');
+    mv.className='det-mv';mv.setAttribute('alt',label(m)+' em 3D');
+    mv.setAttribute('src',m.model);
+    ['camera-controls','auto-rotate','ar'].forEach(function(k){mv.setAttribute(k,'')});
+    mv.setAttribute('touch-action','pan-y');mv.setAttribute('auto-rotate-delay','1200');mv.setAttribute('rotation-per-second','16deg');
+    mv.setAttribute('camera-orbit','25deg 68deg auto');mv.setAttribute('environment-image','neutral');mv.setAttribute('tone-mapping','neutral');
+    mv.setAttribute('exposure','1.05');mv.setAttribute('shadow-intensity','1');mv.setAttribute('field-of-view','30deg');mv.setAttribute('interaction-prompt','none');
+    mv.setAttribute('ar-modes','webxr scene-viewer quick-look');mv.setAttribute('ar-scale','fixed');mv.setAttribute('ar-placement','floor');
+    mv.innerHTML='<div slot="progress-bar"></div><button type="button" slot="ar-button" class="ar-btn">Ver na mesa (AR)</button>';
+    var ld=document.createElement('div');ld.className='mv-load';ld.textContent='Carregando modelo…';
+    mv.addEventListener('load',function(){ld.remove();mv.setAttribute('data-ready','')});
+    mv.addEventListener('error',function(){ld.textContent='Não foi possível abrir o 3D agora.'});
+    img.hidden=true;box.insertBefore(mv,img);box.appendChild(ld);
+    btn.disabled=false;btn.textContent='Ver foto';btn.setAttribute('aria-pressed','true');
+  }).catch(function(){btn.disabled=false;btn.textContent='Ver em 3D';toast('3D indisponível agora. Tente de novo.')});
+}
+
 /* ---------- eventos ---------- */
 document.addEventListener('click',function(e){
   var t=e.target.closest('button,a,[data-open]');if(!t)return;
+  if(t.hasAttribute('data-3d')){toggle3d(t);return}
   if(t.hasAttribute('data-inc')){inc(t.getAttribute('data-inc'));if(view==='cart')rerenderCart();return}
   if(t.hasAttribute('data-dec')){dec(t.getAttribute('data-dec'));return}
   if(t.hasAttribute('data-cinc')){inc(t.getAttribute('data-cinc'));rerenderCart();return}

@@ -221,7 +221,7 @@ function loadMV(){
   if(MVP)return MVP;
   MVP=new Promise(function(ok,fail){
     window.ModelViewerElement={dracoDecoderLocation:new URL('vendor/draco/',location.href).href};
-    var s=document.createElement('script');s.type='module';s.src='vendor/model-viewer.min.js?v=20261207';
+    var s=document.createElement('script');s.type='module';s.src='vendor/model-viewer.min.js?v=20261207b';
     s.onerror=function(){MVP=null;fail()};
     s.onload=function(){customElements.whenDefined('model-viewer').then(ok)};
     document.head.appendChild(s);
@@ -238,8 +238,8 @@ function toggle3d(btn){
     mv.className='det-mv';mv.setAttribute('alt',label(m)+' em 3D');
     mv.setAttribute('src',m.model);
     ['camera-controls','auto-rotate','ar'].forEach(function(k){mv.setAttribute(k,'')});
-    mv.setAttribute('touch-action','pan-y');mv.setAttribute('auto-rotate-delay','1200');mv.setAttribute('rotation-per-second','16deg');
-    mv.setAttribute('camera-orbit','25deg 68deg auto');mv.setAttribute('environment-image','neutral');mv.setAttribute('tone-mapping','neutral');
+    mv.setAttribute('touch-action','pan-y');mv.setAttribute('auto-rotate-delay','60000');mv.setAttribute('rotation-per-second','16deg');
+    mv.setAttribute('camera-orbit','25deg 68deg 80%');mv.setAttribute('min-camera-orbit','auto auto 50%');mv.setAttribute('max-camera-orbit','auto auto 140%');mv.setAttribute('environment-image','neutral');mv.setAttribute('tone-mapping','neutral');
     mv.setAttribute('exposure','1.05');mv.setAttribute('shadow-intensity','1');mv.setAttribute('field-of-view','30deg');mv.setAttribute('interaction-prompt','none');
     mv.setAttribute('ar-modes','webxr scene-viewer quick-look');mv.setAttribute('ar-scale','fixed');mv.setAttribute('ar-placement','floor');
     mv.innerHTML='<div slot="progress-bar"></div><button type="button" slot="ar-button" class="ar-btn">Ver na mesa (AR)</button>';

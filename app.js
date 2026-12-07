@@ -48,9 +48,10 @@ function cardHtml(m,i,n){
     (m.desc?'<p class="cv-desc" data-open="'+m.id+'">'+esc(m.desc)+'</p>':'')+
     '<div class="buy"><span class="price">'+brl(m.price)+'</span><div data-ctl="'+m.id+'">'+addCtl(m)+'</div></div></div></div>';
 }
-function groupHtml(c,g){
+function groupHtml(c,g,isFirst,light){
   var id=grpId(c,g),n=g.items.length,t=grpTitle(c,g),drink=c.name==='Bebidas';
-  return '<section class="grp'+(drink?' drinks':'')+(n===1?' one fits':'')+'" id="'+id+'" aria-labelledby="'+id+'-t">'+
+  return '<section class="grp'+(drink?' drinks':'')+(n===1?' one fits':'')+(light?' band-light':' band-dark')+'" id="'+id+'" aria-labelledby="'+id+'-t">'+
+    (isFirst?'<h2>'+esc(c.name)+'</h2>':'')+
     '<div class="grp-head"><h3 id="'+id+'-t">'+esc(t)+'</h3>'+
     '<div class="cv-nav"><span class="cv-count" aria-live="polite"><b>01</b> / '+(n<10?'0':'')+n+'</span>'+
     '<button type="button" class="cv-arr" data-dir="-1" aria-label="Anterior, '+esc(c.name+' '+t)+'" aria-disabled="true">'+CHEV.l+'</button>'+
@@ -71,8 +72,9 @@ var CHIPS=[];
 function renderMenu(){
   var f=MENU.filter(function(m){return m.name==='Dogão divina vina'})[0];
   $('#feat').innerHTML=f?featHtml(f):'';
+  var band=0;
   $('#menu').innerHTML=CATS.map(function(c){
-    return '<section class="cat" id="cat-'+slug(c.name)+'"><h2>'+esc(c.name)+'</h2>'+c.groups.map(function(g){return groupHtml(c,g)}).join('')+'</section>'}).join('');
+    return '<section class="cat" id="cat-'+slug(c.name)+'">'+c.groups.map(function(g,i){return groupHtml(c,g,i===0,band++%2===0)}).join('')+'</section>'}).join('');
   var chips=[];
   CATS.forEach(function(c){
     if(c.groups.length<=3)c.groups.forEach(function(g){chips.push({href:'#'+grpId(c,g),t:(g.por?c.name+' '+g.por:grpTitle(c,g)),id:grpId(c,g)})});

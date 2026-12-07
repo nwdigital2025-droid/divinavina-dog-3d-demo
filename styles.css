@@ -56,14 +56,26 @@ a{color:inherit}
 @media(min-width:760px){.feat-card{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}.feat-body{padding-top:0}.feat h2{font-size:44px}}
 
 /* menu */
-#menu{padding-top:4px;padding-bottom:10px}
-.cat{padding-top:40px}
-.cat>h2{font-size:42px;line-height:1;color:var(--vinho);font-weight:800}
-.cat>h2:after{content:"";display:block;width:56px;height:4px;background:var(--ouro);margin-top:12px}
-.grp{padding-top:26px}
+#menu{padding:0}
+.cat{padding:0}
+.grp{padding:32px 0 40px;border-top:2px solid var(--ouro)}
+.grp>h2,.grp-head,.cv-prog{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
+.grp>h2{font-size:42px;line-height:1;color:var(--vinho);font-weight:800;margin:0 0 20px}
+.grp>h2:after{content:"";display:block;width:56px;height:4px;background:var(--ouro);margin-top:12px}
 .grp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .grp-head h3{font-size:28px;line-height:1;color:var(--tinta);font-weight:800}
 .grp.drinks .grp-head h3{font-size:22px}
+.band-light{background:#fffdfa;color:var(--tinta)}
+.band-dark{background:var(--fram);color:var(--creme)}
+.band-dark>h2,.band-dark .grp-head h3{color:#fff}
+.band-dark .cv-count{color:#f3dfe6}
+.band-dark .cv-count b{color:var(--ouro)}
+.band-dark .cv-arr{background:transparent;color:var(--ouro);border-color:var(--ouro)}
+.band-dark .cv-arr:active{background:var(--ouro);color:var(--vinho)}
+.band-dark .cv-arr[aria-disabled=true]:active{background:transparent;color:var(--ouro)}
+.band-dark .cv-prog{background:rgba(247,241,234,.28)}
+.band-dark .cv-prog i{background:var(--ouro)}
+.band-dark :focus-visible,.band-dark .cv:focus-visible{outline-color:var(--ouro)}
 .cv-nav{display:flex;align-items:center;gap:8px}
 .cv-count{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--mut);margin-right:4px;font-variant-numeric:tabular-nums}
 .cv-count b{color:var(--fram);font-weight:800}
@@ -72,7 +84,7 @@ a{color:inherit}
 .cv-arr[aria-disabled=true]{opacity:.3;cursor:default}
 .cv-arr[aria-disabled=true]:active{background:var(--papel);color:var(--vinho)}
 .grp.fits .cv-nav,.grp.fits .cv-prog{display:none}
-.cv{position:relative;display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}
+.cv{position:relative;display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,calc((100vw - 1040px)/2 + 16px));scroll-behavior:smooth;-webkit-overflow-scrolling:touch;margin:0;padding:2px max(16px,calc((100vw - 1040px)/2 + 16px)) 4px;scrollbar-width:none}
 .cv::-webkit-scrollbar{display:none}
 .cv:focus-visible{outline:2px solid var(--fram);outline-offset:-2px}
 .cv-card{flex:0 0 82%;max-width:320px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r)}
@@ -102,12 +114,12 @@ a{color:inherit}
 .drink .stepper span{flex:1}
 .grp.one .cv-card{flex-basis:100%;max-width:420px}
 :focus-visible{outline:2px solid var(--fram);outline-offset:2px}
-@media(hover:hover){.cv-ph img,.feat-ph img{transition:transform .35s ease}.cv-ph:hover img,.feat-ph:hover img{transform:scale(1.03)}.cv-arr:not([aria-disabled=true]):hover{background:var(--vinho);color:#fff}.add:hover{background:var(--vinho)}}
+@media(hover:hover){.cv-ph img,.feat-ph img{transition:transform .35s ease}.cv-ph:hover img,.feat-ph:hover img{transform:scale(1.03)}.cv-arr:not([aria-disabled=true]):hover{background:var(--vinho);color:#fff}.band-dark .cv-arr:not([aria-disabled=true]):hover{background:var(--ouro);color:var(--vinho)}.add:hover{background:var(--vinho)}}
 @media(min-width:760px){.cv-card{flex-basis:300px}.grp.drinks .cv-card{flex-basis:170px}}
 @media(prefers-reduced-motion:reduce){html,.cv{scroll-behavior:auto}.cv-ph img,.feat-ph img{transition:none}}
 
 /* footer */
-.foot{background:var(--vinho);color:#f3dfe6;margin-top:46px;padding:34px 0 28px}
+.foot{background:var(--vinho);color:#f3dfe6;margin-top:0;padding:34px 0 28px;border-top:2px solid var(--ouro)}
 .foot-in{text-align:center}
 .foot-logo{height:74px;width:auto;background:var(--creme);padding:8px 14px;border-radius:var(--r)}
 .foot dl{margin:20px auto 0;max-width:420px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px}

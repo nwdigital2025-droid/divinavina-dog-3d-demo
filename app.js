@@ -169,15 +169,9 @@ window.addEventListener('scroll',function(){if(tk)return;tk=setTimeout(function(
 /* ---------- init ---------- */
 renderMenu();updBar();
 
-/* ---------- intro ---------- */
-(function(){
-  var it=$('#intro');if(!it)return;
-  if(document.documentElement.className.indexOf('no-intro')>=0){it.remove();return}
-  document.body.style.overflow='hidden';
-  var done=false;
-  function end(){if(done)return;done=true;try{sessionStorage.setItem('dvv_intro','1')}catch(e){}
-    it.classList.add('out');document.body.style.overflow='';setTimeout(function(){it.remove()},500)}
-  it.addEventListener('click',end);
-  if(!/[?&]hold=1/.test(location.search))setTimeout(end,2400);
-})();
+/* ---------- splash ---------- */
+function endSplash(){var s=$('#splash');if(!s||s.classList.contains('out'))return;s.classList.add('out');setTimeout(function(){s.remove()},700)}
+$('#skip').addEventListener('click',endSplash);
+$('#splash').addEventListener('click',endSplash);
+if(/[?&]pular=1/.test(location.search))$('#splash').remove();else if(!/[?&]hold=1/.test(location.search))setTimeout(endSplash,3900);
 })();

@@ -117,22 +117,34 @@ details.prev summary{cursor:pointer;font-weight:600;color:var(--vinho)}
 .det .buy{margin-top:16px}
 .det .price{font-size:26px}
 
-/* intro (abertura) */
-#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(85% 65% at 50% 42%,#99244f 0,#551029 58%,#3a0a1c 100%);overflow:hidden;transition:opacity .45s ease,visibility .45s;cursor:pointer}
-#intro.out{opacity:0;visibility:hidden}
-.no-intro #intro{display:none}
-.in-rays{position:absolute;width:170vmax;height:170vmax;left:50%;top:44%;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,240,245,.06) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 56%);mask:radial-gradient(circle,#000 0,transparent 56%);animation:inSpin 14s linear infinite}
-@keyframes inSpin{to{transform:rotate(360deg)}}
-.in-logo{position:relative;width:min(74vw,330px);padding:18px 20px 16px;background:#f7f1ea;border-radius:2px;box-shadow:0 22px 50px rgba(20,2,10,.45);animation:inCard .55s cubic-bezier(.2,1.1,.3,1) .05s both}
-.in-logo img{display:block;width:100%;height:auto}
-.in-halo{position:relative;z-index:2;animation:inHalo .75s cubic-bezier(.3,1.55,.5,1) .45s both,inGlow 1s ease-in-out 1.2s infinite alternate}
-.in-body{animation:inBody .6s cubic-bezier(.2,1.25,.4,1) .2s both}
-@keyframes inCard{from{transform:translateY(18px) scale(.94);opacity:0}to{transform:none;opacity:1}}
-@keyframes inBody{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
-@keyframes inHalo{from{transform:translateY(-120px) scale(.7);opacity:0}to{transform:none;opacity:1}}
-@keyframes inGlow{from{filter:drop-shadow(0 0 2px rgba(255,214,0,.4))}to{filter:drop-shadow(0 0 10px rgba(255,214,0,.85))}}
-.in-tag{font-family:var(--serif);color:#fbe9ef;text-transform:uppercase;letter-spacing:.42em;padding-left:.42em;font-size:13px;margin-top:22px;font-weight:600;opacity:0;animation:inBody .5s ease-out 1.05s forwards}
-.in-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#f7f1ea;animation:inBar 2.3s linear forwards}
-@keyframes inBar{to{width:100%}}
-.in-skip{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));background:transparent;color:#fbe9ef;border:1px solid rgba(251,233,239,.55);border-radius:2px;padding:8px 14px;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
-@media (prefers-reduced-motion: reduce){#intro *{animation:none!important}}
+/* splash (abertura original da demo da Netlify) */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 40%,#6a1a20 0,#2a0d10 55%,#150506 100%);transition:opacity .6s ease,visibility .6s;overflow:hidden;--red:#E83038;--yellow:#F8F800;--gold:#ffd23f;--mut:#d6b9a6}
+#splash.out{opacity:0;visibility:hidden}
+#splash .rays{position:absolute;width:160vmax;height:160vmax;left:50%;top:42%;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(248,248,0,.07) 0 8deg,transparent 8deg 22deg);animation:spin 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp-stage{position:relative;width:min(78vw,340px);aspect-ratio:1/0.82}
+.sp-stage svg{width:100%;height:100%;overflow:visible}
+.halo{transform-origin:170px 50px;animation:haloDrop 1s cubic-bezier(.3,1.6,.5,1) .15s both,haloGlow 1.4s ease-in-out 1.2s infinite alternate}
+@keyframes haloDrop{from{transform:translateY(-260px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes haloGlow{from{filter:drop-shadow(0 0 4px #F8F800)}to{filter:drop-shadow(0 0 16px #F8F800)}}
+.bun-b{animation:riseUp .7s cubic-bezier(.2,1.3,.4,1) .35s both}
+.sausage{animation:slideIn .7s cubic-bezier(.2,1.2,.4,1) .75s both}
+.bun-t{animation:closeTop .6s cubic-bezier(.3,1.4,.5,1) 1.75s both}
+@keyframes riseUp{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideIn{from{transform:translateX(-340px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes closeTop{from{transform:translateY(-150px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.mustard{stroke-dasharray:420;stroke-dashoffset:420;animation:draw .8s ease-out 1.15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.spark{transform-box:fill-box;transform-origin:center;opacity:0;animation:twinkle 1s ease-out 2.2s both}
+.spark:nth-of-type(2){animation-delay:2.35s}.spark:nth-of-type(3){animation-delay:2.5s}
+@keyframes twinkle{0%{transform:scale(0) rotate(0);opacity:0}50%{opacity:1}100%{transform:scale(1.2) rotate(90deg);opacity:0}}
+.sp-all{animation:bounce .5s ease-out 2.35s}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(2px)}}
+.sp-logo{width:min(66vw,260px);margin-top:10px;opacity:0;transform:translateY(16px) scale(.92);animation:logoIn .7s ease-out 2.0s forwards}
+.sp-logo img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))}
+@keyframes logoIn{to{opacity:1;transform:none}}
+.sp-tag{font-weight:600;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-top:14px;opacity:0;animation:logoIn .6s ease-out 2.5s forwards}
+.sp-bar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--red),var(--yellow));width:0;animation:bar 3.7s linear forwards}
+@keyframes bar{to{width:100%}}
+.sp-skip{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
+.sp-demo{position:absolute;bottom:22px;font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}

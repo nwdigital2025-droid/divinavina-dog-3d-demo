@@ -10,20 +10,36 @@
 <link rel="icon" type="image/png" href="logo/icon-256.png">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <link rel="preload" href="fonts/playfair.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261206b">
+<link rel="stylesheet" href="styles.css?v=20261206c">
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="Abertura" aria-hidden="false">
-  <div class="in-rays" aria-hidden="true"></div>
-  <button class="in-skip" id="introSkip" type="button">Pular</button>
-  <div class="in-logo">
-    <img class="in-halo" src="logo/intro-halo.png" alt="" width="900" height="108">
-    <img class="in-body" src="logo/intro-body.png" alt="Divina Vina" width="900" height="386">
+<div id="splash" role="dialog" aria-label="Abertura">
+  <div class="rays"></div>
+  <button class="sp-skip" id="skip">Pular ▸</button>
+  <div class="sp-stage">
+    <svg viewBox="0 0 340 280" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b25a"/><stop offset="1" stop-color="#c97d2c"/></linearGradient>
+        <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2563d"/><stop offset="1" stop-color="#a82a1c"/></linearGradient>
+        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c474"/><stop offset="1" stop-color="#d98f3a"/></linearGradient>
+      </defs>
+      <g class="sp-all">
+        <g class="halo"><ellipse cx="170" cy="52" rx="74" ry="17" fill="none" stroke="#2a0d10" stroke-width="16"/><ellipse cx="170" cy="52" rx="74" ry="17" fill="none" stroke="#F8F800" stroke-width="10"/></g>
+        <g class="bun-b"><rect x="30" y="112" width="280" height="112" rx="56" fill="url(#gb)"/></g>
+        <g class="sausage"><rect x="16" y="124" width="308" height="54" rx="27" fill="url(#gs)"/><rect x="34" y="132" width="250" height="8" rx="4" fill="#fff" opacity=".28"/></g>
+        <path class="mustard" d="M40 152 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#F8F800" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="bun-t"><rect x="30" y="158" width="280" height="66" rx="33" fill="url(#gf)"/><rect x="48" y="168" width="150" height="7" rx="3.5" fill="#fff" opacity=".3"/></g>
+        <path class="spark" d="M300 70 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" fill="#F8F800"/>
+        <path class="spark" d="M38 92 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#fff6ea"/>
+        <path class="spark" d="M262 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#E83038"/>
+      </g>
+    </svg>
   </div>
-  <div class="in-tag">Cardápio</div>
-  <div class="in-bar" aria-hidden="true"></div>
+  <div class="sp-logo"><img src="logo/logo-900.png" alt="Divina Vina" width="900" height="494"></div>
+  <div class="sp-tag">Peça direto da mesa</div>
+  <div class="sp-demo">Demonstração</div>
+  <div class="sp-bar"></div>
 </div>
-<script>try{if(/[?&]pular=1/.test(location.search)||sessionStorage.getItem('dvv_intro')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' no-intro'}catch(e){}</script>
 
 <div class="topstrip" id="topstrip"></div>
 
@@ -61,7 +77,7 @@
 <div class="overlay" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="menu-data.js?v=20261206b"></script>
-<script src="app.js?v=20261206b"></script>
+<script src="menu-data.js?v=20261206c"></script>
+<script src="app.js?v=20261206c"></script>
 </body>
 </html>

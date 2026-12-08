@@ -3,83 +3,450 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#551029">
-<title>Divina Vina — Cardápio</title>
-<meta name="description" content="Cardápio da Divina Vina com fotos e pedido pelo WhatsApp.">
-<link rel="icon" type="image/png" href="logo/icon-256.png">
-<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
-<link rel="preload" href="fonts/playfair.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261207b">
+<meta name="description" content="Divina Vina Dog. Hot dogs, dogões e hambúrgueres na Cidade Industrial, Curitiba. Aberto todos os dias das 19h às 23h30.">
+<link rel="icon" href="img/logo-900.png">
+<title>Divina Vina Dog</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;900&display=swap">
+<style>
+/* Estrutura do 55foodtruck.com.br: nav, abertura com scroll, faixa, fotos, lanches, passos, ingredientes, delivery, ponto fixo, cardapio, galeria, contato. Cores amostradas da logo oficial. */
+:root{
+  --verm:#B00810;      /* vermelho da logo */
+  --amar:#F0B808;      /* amarelo da logo */
+  --marrom:#500800;    /* contorno da logo */
+  --noite:#300000;     /* sombra da logo */
+  --noite2:#430A08;
+  --creme:#FFF4D6;     /* fundo claro derivado do creme da logo */
+  --zap:#25D366;
+  --display:'Bebas Neue',Impact,sans-serif;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --nav:64px;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 8px)}
+body{font-family:var(--body);background:var(--creme);color:var(--marrom);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+svg.zap{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* NAV */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--creme);z-index:300}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:200;height:var(--nav);background:var(--creme);border-bottom:3px solid var(--amar)}
+nav .in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo img{height:46px;width:auto}
+.links{display:flex;gap:20px;align-items:center;list-style:none}
+.links a{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+.links a:hover{color:var(--verm)}
+.nav-wa{background:var(--zap);color:#fff;padding:10px 16px;border-radius:3px;display:inline-flex;align-items:center;gap:7px;font-family:var(--cond);font-weight:900;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+.nav-wa:hover{background:#1EBE5D}
+.nav-wa.top{display:none}
+.burger{display:none;background:transparent;border:2px solid var(--marrom);border-radius:3px;font:700 14px var(--cond);letter-spacing:1.5px;text-transform:uppercase;padding:9px 12px;color:var(--marrom);cursor:pointer}
+
+/* ABERTURA COM SCROLL: sequencia de quadros do video controlada pelo scroll */
+.intro{height:380vh;position:relative}
+.stick{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top,0px));height:calc(100svh - var(--nav));min-height:520px;overflow:hidden;background:#EAE2C9}
+@media (max-aspect-ratio:1/1){.stick{background:#DCD4BF}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:opacity,transform}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.t0{justify-content:space-between;padding-top:5vh;padding-bottom:9vh}
+.t1{justify-content:center;opacity:0;pointer-events:none}
+.t1.on{pointer-events:auto}
+.stage{position:relative;width:min(84vw,540px);aspect-ratio:900/494;margin-bottom:22px;--hy:-34%;--bs:.94;--g:0}
+.stage img{position:absolute;left:0;width:100%;height:auto}
+.stage .halo{top:0;transform:translateY(var(--hy));filter:drop-shadow(0 0 16px rgba(240,184,8,var(--g)));z-index:2;will-change:transform}
+.stage .body{bottom:0;transform:scale(var(--bs));transform-origin:50% 60%;will-change:transform}
+.eyebrow{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--verm);margin-bottom:10px;display:flex;align-items:center;gap:12px;justify-content:center}
+.eyebrow::before,.eyebrow::after{content:"";width:28px;height:2px;background:var(--verm)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,8.5vw,84px);line-height:.92;letter-spacing:1.5px;text-wrap:balance}
+h1 span{color:var(--verm)}
+.sub{font-size:17px;max-width:520px;margin:12px auto 20px;color:#500800D9}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 30px;font-family:var(--cond);font-weight:900;font-size:15px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;border:0;cursor:pointer;min-height:48px;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-zap{background:var(--zap);color:#fff}.btn-zap:hover{background:#1EBE5D}
+.btn-verm{background:var(--verm);color:#fff}.btn-verm:hover{background:#8E060D}
+.btn-amar{background:var(--amar);color:var(--marrom)}.btn-amar:hover{background:#D9A406}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#500800A6;pointer-events:none}
+.hint::after{content:"";display:block;width:2px;height:22px;background:var(--verm);margin:6px auto 0}
+.rm .intro{height:auto}.rm .stick{position:relative;height:auto;min-height:0;padding:40px 0}.rm #cv,.rm .t0,.rm .hint{display:none}.rm .t1{position:relative;opacity:1;pointer-events:auto}
+
+/* FOTOS DO HERO */
+.hero-fotos{padding:36px 0 56px}
+.hero-fotos .in{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hero-fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:3px solid var(--marrom)}
+.hero-fotos .in>*{min-width:0}
+
+/* FAIXA */
+.ticker{background:var(--verm);padding:15px 0;overflow:hidden;border-block:3px solid var(--marrom)}
+.ticker div{display:flex;gap:56px;width:max-content;animation:tick 26s linear infinite;white-space:nowrap;font-family:var(--display);font-size:22px;color:var(--amar);letter-spacing:3px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* SECOES */
+section{padding:84px 0}
+.dark{background:var(--noite);color:#FFF4D6}
+.s-eye{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--verm);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.s-eye::before{content:"";width:30px;height:2px;background:currentColor}
+.dark .s-eye{color:var(--amar)}
+.s-title{font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,76px);line-height:.9;text-wrap:balance}
+.s-title span{color:var(--verm)}
+.dark .s-title span{color:var(--amar)}
+.s-head{margin-bottom:40px}
+.s-intro{margin-top:14px;max-width:58ch;color:#500800BF}
+.dark .s-intro{color:#FFF4D6BF}
+
+/* LANCHES (cards) */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g4>*{min-width:0}
+.tipo{background:#fff;border:2px solid var(--marrom);border-radius:4px;overflow:hidden}
+.tipo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tipo div{padding:14px 16px 18px}
+.tipo h3{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:1px;line-height:1;overflow-wrap:anywhere}
+.tipo p{font-size:14px;margin:6px 0 10px;color:#500800CC}
+.tipo b{font-family:var(--cond);font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--verm)}
+
+/* PASSOS */
+.passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.passos li{counter-increment:p;background:var(--noite2);border:1px solid #F0B80866;border-radius:4px;padding:24px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--amar);color:var(--marrom);font-family:var(--display);font-size:26px;margin-bottom:14px}
+.passos b{font-family:var(--cond);text-transform:uppercase;letter-spacing:1px;font-size:20px;display:block;margin-bottom:4px}
+.passos span{font-size:15px;color:#FFF4D6BF}
+
+/* DUAS COLUNAS (ingredientes, delivery, ponto) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.duo>*{min-width:0}
+.duo>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:3px solid var(--marrom)}
+.specs{display:grid;gap:12px}
+.spec{background:#fff;border-left:5px solid var(--verm);border-radius:4px;padding:14px 16px}
+.spec strong{display:block;font-family:var(--cond);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--verm);margin-bottom:2px}
+.spec span{font-size:15px}
+.dark .spec{background:var(--noite2);border-left-color:var(--amar)}
+.dark .spec strong{color:var(--amar)}
+.dark .duo>img{border-color:var(--amar)}
+.mapa{display:block;text-decoration:none;border:3px solid var(--marrom);border-radius:4px;overflow:hidden;background:#EADFB8;position:relative;aspect-ratio:4/3}
+.mapa svg{width:100%;height:100%;display:block}
+.mapa .tag{position:absolute;left:12px;right:12px;bottom:12px;background:var(--creme);border:2px solid var(--marrom);border-radius:3px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.mapa .tag b{font-family:var(--cond);letter-spacing:1px;text-transform:uppercase;color:var(--verm);white-space:nowrap;font-size:14px}
+.mapa:hover .tag{background:#fff}
+.fact{font-family:var(--display);font-size:clamp(36px,5vw,52px);line-height:1;color:var(--amar);margin:6px 0 4px}
+
+/* CARDAPIO */
+.car{position:relative}
+.menu8{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.menu8::-webkit-scrollbar{display:none}
+.menu8>*{min-width:0;flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
+.car-ctl{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.car-btns{display:flex;gap:10px}
+.car-b{width:48px;height:48px;border-radius:3px;border:2px solid var(--amar);background:transparent;color:var(--amar);font:700 24px/1 var(--display);cursor:pointer}
+.car-b:hover{background:var(--amar);color:var(--marrom)}
+.car-dots{display:flex;gap:8px;flex-wrap:wrap}
+.car-dots i{width:10px;height:10px;border-radius:2px;background:#F0B80844;display:block}
+.car-dots i.on{background:var(--amar)}
+.item{background:var(--noite2);border:1px solid #F0B80855;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.ib{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ib h3{font-family:var(--display);font-weight:400;font-size:25px;letter-spacing:1px;line-height:1.02}
+.ib .d{font-size:13.5px;color:#FFF4D6B3;flex:1}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pr span{font-family:var(--cond);font-weight:700;font-size:16px;color:var(--amar);letter-spacing:.5px}
+.mini{font-family:var(--cond);font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;background:var(--zap);color:#fff;padding:8px 14px;border-radius:3px;white-space:nowrap}
+.mini:hover{background:#1EBE5D}
+.completo{margin-top:64px}
+.completo>h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,52px);color:var(--amar);margin-bottom:22px}
+.blk{margin-bottom:34px}
+.blk h3{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:1.5px;background:var(--amar);color:var(--marrom);padding:8px 16px 4px;border-radius:4px 4px 0 0}
+.blk ul{list-style:none;border:1px solid #F0B80855;border-top:0;border-radius:0 0 4px 4px;display:grid;grid-template-columns:1fr 1fr}
+.blk li{padding:16px 18px;border-bottom:1px solid #F0B80833;display:grid;gap:4px;align-content:start;min-width:0}
+.blk li:nth-child(odd){border-right:1px solid #F0B80833}
+.r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.r1 b{font-family:var(--cond);font-size:19px;letter-spacing:.8px;text-transform:uppercase}
+.p{font-family:var(--cond);font-weight:700;color:var(--amar);white-space:nowrap}
+.blk li p{font-size:14px;color:#FFF4D6CC}
+.blk li small{font-size:12.5px;color:#FFF4D68C}
+.blk li .mini{justify-self:start;margin-top:6px}
+
+/* GALERIA */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:3px solid var(--marrom)}
+
+/* CONTATO */
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ct>*{min-width:0}
+.card{background:#fff;color:var(--marrom);border:2px solid var(--marrom);border-radius:4px;padding:24px}
+.card h3{font-family:var(--display);font-weight:400;font-size:32px;letter-spacing:1px;color:var(--verm);margin-bottom:6px}
+.card p{margin-bottom:6px;overflow-wrap:anywhere}
+.card .btn{margin-top:10px}
+.big{font-family:var(--display);font-size:34px;line-height:1.1;letter-spacing:1px}
+
+footer{background:var(--noite);color:#FFF4D6;border-top:4px solid var(--amar);padding:30px 0 40px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer img{height:56px;width:auto;background:var(--creme);border-radius:4px;padding:4px 8px}
+.fl{display:flex;gap:18px;flex-wrap:wrap}
+.fl a{font-size:14px;text-decoration:none;opacity:.75}.fl a:hover{opacity:1;color:var(--amar)}
+.fc{width:100%;font-size:13px;opacity:.65}
+
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:250;width:60px;height:60px;background:var(--zap);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px #00000066;color:#fff}
+.wa-float svg{width:30px;height:30px}
+
+@media(max-width:900px){
+  :root{--nav:60px}
+  .logo img{height:42px}
+  .burger{display:block}
+  .nav-wa.top{display:inline-flex;margin-left:auto;padding:10px 12px}
+  .logo img{height:40px}
+  .links{display:none;position:absolute;top:calc(100% + 0px);left:0;right:0;background:var(--creme);flex-direction:column;align-items:stretch;gap:0;padding:6px max(16px,env(safe-area-inset-left,0px)) 14px;border-bottom:3px solid var(--amar)}
+  .links.open{display:flex}
+  .links li a{display:block;padding:13px 0;border-bottom:1px solid #50080022}
+  .links .li-wa{display:none}
+  .navr{display:flex}
+  section{padding:56px 0}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .menu8>*{flex-basis:calc((100% - 16px)/2)}
+  .passos,.duo,.ct{grid-template-columns:1fr}
+  .duo{gap:26px}
+  .blk ul{grid-template-columns:1fr}
+  .blk li:nth-child(odd){border-right:0}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .stick{min-height:520px}
+  .hero-fotos .in{gap:8px}
+}
+@media(max-width:480px){
+  .ib{padding:10px 11px 12px}.ib h3{font-size:21px}.ib .d{font-size:12.5px}
+  .tipo div{padding:10px 12px 14px}.tipo h3{font-size:23px}.tipo p{font-size:13px}
+  .btn{padding:13px 22px}
+  .g4{gap:10px}
+  .menu8{gap:10px}.menu8>*{flex-basis:78%}
+}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
 </head>
 <body>
-<div id="splash" role="dialog" aria-label="Abertura">
-  <div class="rays"></div>
-  <button class="sp-skip" id="skip">Pular ▸</button>
-  <div class="sp-stage">
-    <svg viewBox="0 0 340 280" aria-hidden="true">
-      <defs>
-        <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b25a"/><stop offset="1" stop-color="#c97d2c"/></linearGradient>
-        <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2563d"/><stop offset="1" stop-color="#a82a1c"/></linearGradient>
-        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c474"/><stop offset="1" stop-color="#d98f3a"/></linearGradient>
-      </defs>
-      <g class="sp-all">
-        <g class="halo"><ellipse cx="170" cy="52" rx="74" ry="17" fill="none" stroke="#2a0d10" stroke-width="16"/><ellipse cx="170" cy="52" rx="74" ry="17" fill="none" stroke="#F8F800" stroke-width="10"/></g>
-        <g class="bun-b"><rect x="30" y="112" width="280" height="112" rx="56" fill="url(#gb)"/></g>
-        <g class="sausage"><rect x="16" y="124" width="308" height="54" rx="27" fill="url(#gs)"/><rect x="34" y="132" width="250" height="8" rx="4" fill="#fff" opacity=".28"/></g>
-        <path class="mustard" d="M40 152 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#F8F800" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        <g class="bun-t"><rect x="30" y="158" width="280" height="66" rx="33" fill="url(#gf)"/><rect x="48" y="168" width="150" height="7" rx="3.5" fill="#fff" opacity=".3"/></g>
-        <path class="spark" d="M300 70 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" fill="#F8F800"/>
-        <path class="spark" d="M38 92 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#fff6ea"/>
-        <path class="spark" d="M262 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#E83038"/>
-      </g>
-    </svg>
+
+<nav><div class="in">
+  <a class="logo" href="#topo" aria-label="Divina Vina Dog, início"><img src="img/logo-900.png" alt="Divina Vina Dog" width="84" height="46"></a>
+  <a class="nav-wa top js-wa" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Pedir</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul class="links" id="links">
+    <li><a href="#lanches">Lanches</a></li><li><a href="#como">Como pedir</a></li><li><a href="#ingredientes">Ingredientes</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#ponto">Ponto fixo</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#contato">Contato</a></li>
+    <li class="li-wa"><a class="nav-wa js-wa" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Pedir</a></li>
+  </ul>
+</div></nav>
+
+<div class="intro" id="topo">
+  <div class="stick" id="stick">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="layer t0" id="t0">
+      <div>
+        <div class="eyebrow">Hot dogs e hambúrgueres em Curitiba</div>
+        <h1>Vina boa <span>a noite toda.</span></h1>
+      </div>
+      <div class="btns"><a class="btn btn-zap js-wa" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Fazer pedido</a><a class="btn btn-verm" href="#cardapio">Ver cardápio</a></div>
+    </div>
+    <div class="layer t1" id="t1">
+      <div class="stage" id="stage">
+        <img class="body" src="img/intro-body.png" alt="Divina Vina Dog" width="900" height="386">
+        <img class="halo" src="img/intro-halo.png" alt="" width="900" height="108">
+      </div>
+      <p class="sub" style="margin-top:0">Aberto todos os dias, das 19h às 23h30, na Cidade Industrial.</p>
+      <div class="btns"><a class="btn btn-zap js-wa" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Fazer pedido</a><a class="btn btn-verm" href="#cardapio">Ver cardápio</a></div>
+    </div>
+    <div class="hint" id="hint">Role</div>
   </div>
-  <div class="sp-logo"><img src="logo/logo-900.png" alt="Divina Vina" width="900" height="494"></div>
-  <div class="sp-tag">Peça direto da mesa</div>
-  <div class="sp-demo">Demonstração</div>
-  <div class="sp-bar"></div>
 </div>
 
-<aside class="topstrip" id="topstrip" aria-label="Horário de funcionamento"></aside>
+<div class="hero-fotos"><div class="in">
+  <img src="img/f02.webp" alt="Divino Tradicional com batata palha" loading="eager">
+  <img src="img/f14.webp" alt="Divino Super Especial da Casa" loading="eager">
+  <img src="img/f09.webp" alt="Divino Mexicano com Doritos" loading="eager">
+</div></div>
 
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#topo" aria-label="Divina Vina"><img src="logo/logo-420.png" alt="Divina Vina" width="420" height="231"></a>
-    <button class="cart-btn" id="cartTop" type="button" aria-label="Abrir pedido">Pedido <b id="cartCount">0</b></button>
+<div class="ticker" aria-hidden="true"><div>
+  <span>HOT DOGS 15 CM</span><span>HOT DOGS 25 CM</span><span>HAMBÚRGUERES 150 G</span><span>COMBOS</span><span>TODO DIA 19H ÀS 23H30</span><span>CIDADE INDUSTRIAL</span>
+  <span>HOT DOGS 15 CM</span><span>HOT DOGS 25 CM</span><span>HAMBÚRGUERES 150 G</span><span>COMBOS</span><span>TODO DIA 19H ÀS 23H30</span><span>CIDADE INDUSTRIAL</span>
+</div></div>
+
+<section id="lanches"><div class="in">
+  <div class="s-head"><div class="s-eye">O que a gente faz</div><h2 class="s-title">QUATRO JEITOS DE <span>MATAR A FOME</span></h2></div>
+  <div class="g4">
+    <div class="tipo"><img src="img/f02.webp" alt="Hot dog de 15 cm" loading="lazy"><div><h3>HOT DOGS 15 CM</h3><p>Vina Perdigão, tomate, milho, cebola, batata palha e maionese.</p><b>A partir de R$ 11,00</b></div></div>
+    <div class="tipo"><img src="img/f17.webp" alt="Hot dog de 25 cm" loading="lazy"><div><h3>HOT DOGS 25 CM</h3><p>Pão de 25 cm, com bacon, calabresa, frango, carne moída e queijos.</p><b>A partir de R$ 28,00</b></div></div>
+    <div class="tipo"><img src="img/f47.webp" alt="Hambúrguer artesanal" loading="lazy"><div><h3>HAMBÚRGUERES</h3><p>Hambúrguer artesanal de 150 g, alface, tomate, milho, cebola e muçarela.</p><b>A partir de R$ 22,00</b></div></div>
+    <div class="tipo"><img src="img/f12.webp" alt="Combo com refrigerante" loading="lazy"><div><h3>COMBOS</h3><p>Lanches com refrigerante para 2 ou 4 pessoas.</p><b>A partir de R$ 55,00</b></div></div>
   </div>
-  <nav class="chips" id="chips" aria-label="Seções do cardápio"></nav>
-</header>
+</div></section>
 
-<section class="hero" id="topo" aria-label="Divina Vina">
-  <img class="hero-logo" src="logo/logo-900.png" alt="Divina Vina" width="900" height="494">
-  <h1 class="hero-kicker">Cardápio</h1>
-  <p class="hero-info" id="heroInfo"></p>
-  <div class="hero-cta">
-    <a class="btn btn-solid" href="#menu">Ver o cardápio</a>
+<section id="como" class="dark"><div class="in">
+  <div class="s-head"><div class="s-eye">Passo a passo</div><h2 class="s-title">COMO <span>PEDIR</span></h2></div>
+  <ol class="passos">
+    <li><b>Escolha o lanche</b><span>Veja o cardápio e decida entre dog, dogão de 25 cm, hambúrguer ou combo.</span></li>
+    <li><b>Chame no WhatsApp</b><span>Mande o pedido e o endereço para (41) 99633-1172.</span></li>
+    <li><b>Receba quentinho</b><span>A gente prepara na hora e entrega. Sem pedido mínimo.</span></li>
+  </ol>
+</div></section>
+
+<section id="ingredientes"><div class="in">
+  <div class="s-head"><div class="s-eye">O que vai dentro</div><h2 class="s-title">INGREDIENTES <span>DIVINOS</span></h2></div>
+  <div class="duo">
+    <div class="specs">
+      <div class="spec"><strong>Vina Perdigão</strong><span>De 1 a 3 vinas por lanche, conforme o dog que você escolher.</span></div>
+      <div class="spec"><strong>Pão de 15 ou 25 cm</strong><span>O dog normal e o dogão especial, para quem chegou com fome de verdade.</span></div>
+      <div class="spec"><strong>Hambúrguer artesanal de 150 g</strong><span>Com alface, tomate, milho, cebola, maionese e muçarela.</span></div>
+      <div class="spec"><strong>Recheios</strong><span>Bacon crocante, calabresa, frango desfiado, carne moída, Doritos, muçarela, cheddar, requeijão e cream cheese Philadelphia.</span></div>
+      <div class="spec"><strong>Sempre acompanha</strong><span>Ketchup, maionese e mostarda amarela.</span></div>
+    </div>
+    <img src="img/f05.webp" alt="Dog com bacon em cubos" loading="lazy">
   </div>
-</section>
+</div></section>
 
-
-<div id="feat"></div>
-
-<main id="menu"></main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <img src="logo/logo-420.png" alt="Divina Vina" width="420" height="231" class="foot-logo">
-    <dl id="footInfo"></dl>
-    <p class="fine-foot">Pedidos feitos aqui abrem o WhatsApp da Divina Vina com a mensagem pronta. Pagamento e taxa de entrega: a combinar no WhatsApp.</p>
-    <p class="fine-foot">Site produzido pela NW Digital · <a href="creditos.html">Créditos</a></p>
+<section id="delivery" class="dark"><div class="in">
+  <div class="s-head"><div class="s-eye">Peça sem sair de casa</div><h2 class="s-title">DELIVERY <span>DIVINA</span></h2></div>
+  <div class="duo">
+    <img src="img/f11.webp" alt="Dog de calabresa com cheddar" loading="lazy">
+    <div>
+      <p class="s-intro" style="margin:0 0 6px">Tempo estimado de entrega</p>
+      <div class="fact">55 MIN A 1H25</div>
+      <p class="s-intro" style="margin:0 0 20px">Sem pedido mínimo. Atendemos todos os dias, das 19h às 23h30. Faça o pedido direto no WhatsApp.</p>
+      <div class="btns" style="justify-content:flex-start"><a class="btn btn-zap js-wa" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Pedir delivery</a></div>
+    </div>
   </div>
-</footer>
+</div></section>
 
-<button class="cartbar" id="cartbar" type="button"><span id="cbTxt">Ver pedido</span><span id="cbTot">R$ 0,00</span></button>
+<section id="ponto"><div class="in">
+  <div class="s-head"><div class="s-eye">Venha comer aqui</div><h2 class="s-title">PONTO <span>FIXO</span></h2></div>
+  <div class="duo">
+    <div class="specs">
+      <div class="spec"><strong>Endereço</strong><span>R. João Dembinski, 689, Cidade Industrial, Curitiba/PR</span></div>
+      <div class="spec"><strong>Horário</strong><span>Todos os dias, das 19h às 23h30</span></div>
+      <div class="spec"><strong>WhatsApp</strong><span>(41) 99633-1172</span></div>
+      <div class="btns" style="justify-content:flex-start;margin-top:6px"><a class="btn btn-verm" href="https://www.google.com/maps/search/?api=1&query=R.%20Jo%C3%A3o%20Dembinski%2C%20689%2C%20Cidade%20Industrial%2C%20Curitiba%2C%20PR" target="_blank" rel="noopener">Como chegar</a></div>
+    </div>
+    <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=R.%20Jo%C3%A3o%20Dembinski%2C%20689%2C%20Cidade%20Industrial%2C%20Curitiba%2C%20PR" target="_blank" rel="noopener" aria-label="Abrir a localização da Divina Vina Dog no Google Maps">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="#EADFB8"/>
+        <g stroke="#FFF4D6" stroke-width="14" fill="none"><path d="M-10 90H410M-10 210H410M110 -10V310M290 -10V310"/></g>
+        <g stroke="#FFF4D6" stroke-width="6" fill="none"><path d="M-10 150H410M200 -10V310M50 -10V310M350 -10V310"/></g>
+        <rect x="120" y="100" width="60" height="40" fill="#D9CC9E"/><rect x="220" y="160" width="60" height="40" fill="#D9CC9E"/><rect x="300" y="100" width="40" height="40" fill="#D9CC9E"/><rect x="40" y="160" width="50" height="40" fill="#D9CC9E"/>
+        <g transform="translate(200 128)"><ellipse cx="0" cy="40" rx="16" ry="5" fill="#50080033"/><path d="M0 38C-22 10-26-6-26-14a26 26 0 0 1 52 0c0 8-4 24-26 52z" fill="#B00810" stroke="#500800" stroke-width="3"/><circle cx="0" cy="-14" r="10" fill="#F0B808" stroke="#500800" stroke-width="3"/></g>
+      </svg>
+      <span class="tag"><span>R. João Dembinski, 689<br>Cidade Industrial, Curitiba/PR</span><b>Abrir no mapa</b></span>
+    </a>
+  </div>
+</div></section>
 
-<div class="overlay" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section id="cardapio" class="dark"><div class="in">
+  <div class="s-head"><div class="s-eye">Feito na hora</div><h2 class="s-title">CARDÁPIO <span>DIVINA</span></h2>
+  <p class="s-intro">Os mais pedidos primeiro. Logo abaixo está o cardápio completo, com todos os preços.</p></div>
+  <div class="car"><div class="menu8" id="car" tabindex="0" aria-label="Mais pedidos"><article class="item"><img src="img/f15.webp" alt="Divino Bacon com Queijos" loading="lazy"><div class="ib"><h3>Divino Bacon com Queijos</h3><p class="d">Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, bacon crocante, muçar...</p><div class="pr"><span>A partir de R$ 23,00</span><a class="mini js-pedir" data-n="Divino Bacon com Queijos" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f02.webp" alt="Divino Tradicional" loading="lazy"><div class="ib"><h3>Divino Tradicional</h3><p class="d">Pão 15cm, vina Perdigão, tomate, milho, cebola, batata palha e maionese</p><div class="pr"><span>A partir de R$ 12,00</span><a class="mini js-pedir" data-n="Divino Tradicional" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f05.webp" alt="Divino Bacon" loading="lazy"><div class="ib"><h3>Divino Bacon</h3><p class="d">Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e bacon crocante</p><div class="pr"><span>A partir de R$ 22,00</span><a class="mini js-pedir" data-n="Divino Bacon" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f16.webp" alt="Divino Frango c/ Queijo" loading="lazy"><div class="ib"><h3>Divino Frango c/ Queijo</h3><p class="d">Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, frango desfiado, muça...</p><div class="pr"><span>A partir de R$ 23,00</span><a class="mini js-pedir" data-n="Divino Frango c/ Queijo" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f03.webp" alt="Divino 4 Queijos" loading="lazy"><div class="ib"><h3>Divino 4 Queijos</h3><p class="d">Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, muçarela, cheddar, re...</p><div class="pr"><span>A partir de R$ 23,00</span><a class="mini js-pedir" data-n="Divino 4 Queijos" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f08.webp" alt="Dog paulista" loading="lazy"><div class="ib"><h3>Dog paulista</h3><p class="d">Pão 15 cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha e maionese e purê de batata</p><div class="pr"><span>R$ 17,00</span><a class="mini js-pedir" data-n="Dog paulista" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f14.webp" alt="Divino Super Especial da Casa" loading="lazy"><div class="ib"><h3>Divino Super Especial da Casa</h3><p class="d">Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, muçarela, cheddar, re...</p><div class="pr"><span>A partir de R$ 45,00</span><a class="mini js-pedir" data-n="Divino Super Especial da Casa" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article><article class="item"><img src="img/f47.webp" alt="X Bacon" loading="lazy"><div class="ib"><h3>X Bacon</h3><p class="d">Pão, maionese, hambúrguer artesanal 150 gramas, alface, tomate, milho, cebola, queijo-muçarela e...</p><div class="pr"><span>R$ 25,50</span><a class="mini js-pedir" data-n="X Bacon" href="#" target="_blank" rel="noopener">Pedir</a></div></div></article></div>
+  <div class="car-ctl"><div class="car-dots" id="dots" aria-hidden="true"></div><div class="car-btns"><button class="car-b" id="cprev" aria-label="Anterior">&#8249;</button><button class="car-b" id="cnext" aria-label="Próximo">&#8250;</button></div></div></div>
+  <div class="completo">
+    <h3>Cardápio completo</h3>
+    <div class="blk"><h3>Hot dogs 15 cm</h3><ul><li><div class="r1"><b>Divino Triplo</b><span class="p">A partir de R$ 18,00</span></div><p>Pão 15cm, 3 vinas Perdigão, tomate, milho, cebola, batata palha, maionese</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Triplo" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Calabresa</b><span class="p">A partir de R$ 20,00</span></div><p>Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e calabresa</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Calabresa" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Frango</b><span class="p">A partir de R$ 20,00</span></div><p>Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e frango desfiado</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Frango" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Kids</b><span class="p">A partir de R$ 11,00</span></div><p>Pão 15cm, 1 vina Perdigão, batata palha, maionese hellmann&#x27;s e ketchup</p><small>Acompanha Sachê: Ketchup, Maionese, Mostarda Amarela Hemmer</small><a class="mini js-pedir" data-n="Divino Kids" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Mexicano</b><span class="p">A partir de R$ 20,00</span></div><p>Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, Doritos, maionese e carne moída</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Mexicano" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Bacon c/ Queijo</b><span class="p">A partir de R$ 23,00</span></div><p>Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, bacon crocante, muçarela, cheddar e requeijão</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Bacon c/ Queijo" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divina Calabresa c/ Queijo</b><span class="p">A partir de R$ 23,00</span></div><p>Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, calabresa, muçarela, cheddar e requeijão</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divina Calabresa c/ Queijo" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Mexicano c/ Queijo</b><span class="p">A partir de R$ 23,00</span></div><p>Pão 15cm, 2 vinas Perdigão, tomate, milho, cebola, Doritos, maionese, carne moída, muçarela, cheddar e requeijão</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Mexicano c/ Queijo" href="#" target="_blank" rel="noopener">Pedir</a></li></ul></div><div class="blk"><h3>Hot dogs 25 cm</h3><ul><li><div class="r1"><b>Divino Triplo 25cm</b><span class="p">A partir de R$ 28,00</span></div><p>Pão 25cm, 3 vinas Perdigão, tomate, milho, cebola, batata palha e maionese</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Triplo 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino 4 Queijo 25cm</b><span class="p">A partir de R$ 40,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, cheddar, requeijão, cream cheese Philadelphia e muçarela</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino 4 Queijo 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Bacon 25cm</b><span class="p">A partir de R$ 33,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e bacon crocante</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Bacon 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divina Calabresa 25cm</b><span class="p">A partir de R$ 33,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e calabresa</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divina Calabresa 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Frango 25cm</b><span class="p">A partir de R$ 33,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e frango desfiado</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Frango 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Mexicano 25cm</b><span class="p">A partir de R$ 33,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese e carne moída</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Mexicano 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Bacon c/ Queijo 25cm</b><span class="p">A partir de R$ 38,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, bacon crocante, cheddar, requeijão e muçarela</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Bacon c/ Queijo 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divina Calabresa c/ Queijo 25cm</b><span class="p">A partir de R$ 38,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, calabresa, cheddar, requeijão e muçarela</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divina Calabresa c/ Queijo 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Frango c/ Queijos 25cm</b><span class="p">A partir de R$ 38,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, frango desfiado, cheddar, requeijão e muçarela</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Frango c/ Queijos 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Mexicano c/ Queijos 25cm</b><span class="p">A partir de R$ 38,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, Doritos, maionese, carne moída, cheddar, requeijão e muçarela</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Mexicano c/ Queijos 25cm" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Divino Super Especial da Casa</b><span class="p">A partir de R$ 45,00</span></div><p>Pão 25cm, 2 vinas Perdigão, tomate, milho, cebola, batata palha, maionese, muçarela, cheddar, requeijão, bacon, carne moída, calabresa e frango desfiado</p><small>Acompanha: Ketchup, Maionese, Mostarda Amarela</small><a class="mini js-pedir" data-n="Divino Super Especial da Casa" href="#" target="_blank" rel="noopener">Pedir</a></li></ul></div><div class="blk"><h3>Hambúrgueres 150 g</h3><ul><li><div class="r1"><b>X Bacon</b><span class="p">R$ 25,50</span></div><p>Pão, maionese, hambúrguer artesanal 150 gramas, alface, tomate, milho, cebola, queijo-muçarela e bacon.</p><a class="mini js-pedir" data-n="X Bacon" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>X Frango</b><span class="p">R$ 25,50</span></div><p>Pão, maionese, hambúrguer artesanal 150 gramas, alface, tomate, milho, cebola, queijo-muçarela e frango.</p><a class="mini js-pedir" data-n="X Frango" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>X 4 Queijos</b><span class="p">R$ 25,50</span></div><p>Pão, maionese, hambúrguer artesanal 150 gramas, alface, tomate, milho, cebola, queijo-muçarela, cheddar, catupiry e cream cheese.</p><a class="mini js-pedir" data-n="X 4 Queijos" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>X Salada Especial</b><span class="p">R$ 22,00</span></div><p>Pão, maionese, hambúrguer artesanal 150 gramas, alface, tomate, milho, cebola, , queijo-muçarela.</p><a class="mini js-pedir" data-n="X Salada Especial" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>X Calabresa</b><span class="p">R$ 25,50</span></div><p>Pão, maionese, hambúrguer artesanal 150 gramas, alface, tomate, milho, cebola, queijo-muçarela e calabresa.</p><a class="mini js-pedir" data-n="X Calabresa" href="#" target="_blank" rel="noopener">Pedir</a></li></ul></div><div class="blk"><h3>Bebidas</h3><ul><li><div class="r1"><b>Chá Matte Leão 450 ml</b><span class="p">R$ 7,00</span></div><a class="mini js-pedir" data-n="Chá Matte Leão 450 ml" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Refrigerante 600 ml</b><span class="p">R$ 9,00</span></div><a class="mini js-pedir" data-n="Refrigerante 600 ml" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Refrigerante lata 350 ml</b><span class="p">R$ 6,00</span></div><a class="mini js-pedir" data-n="Refrigerante lata 350 ml" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Sucos</b><span class="p">A partir de R$ 12,00</span></div><a class="mini js-pedir" data-n="Sucos" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Água com gás</b><span class="p">R$ 5,00</span></div><a class="mini js-pedir" data-n="Água com gás" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Água sem gás</b><span class="p">R$ 4,00</span></div><a class="mini js-pedir" data-n="Água sem gás" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Coca-Cola 2 L</b><span class="p">R$ 17,00</span></div><a class="mini js-pedir" data-n="Coca-Cola 2 L" href="#" target="_blank" rel="noopener">Pedir</a></li></ul></div><div class="blk"><h3>Combos</h3><ul><li><div class="r1"><b>Combo 1</b><span class="p">R$ 59,00</span></div><p>4 dogs duplo e 1 Coca-Cola de 2 litros</p><small>Serve 4 pessoas</small><a class="mini js-pedir" data-n="Combo 1" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Combo 2</b><span class="p">R$ 55,00</span></div><p>2 hot dogs com queijos ou 2 hambúrgueres e 1 refrigerante de 600 ml</p><small>Serve 2 pessoas</small><a class="mini js-pedir" data-n="Combo 2" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Combo 3</b><span class="p">R$ 99,00</span></div><p>4 hot dogs com queijos ou 4 hambúrgueres e 1 refrigerante de 2 litros</p><small>Serve 4 pessoas</small><a class="mini js-pedir" data-n="Combo 3" href="#" target="_blank" rel="noopener">Pedir</a></li><li><div class="r1"><b>Combo 4</b><span class="p">R$ 109,00</span></div><p>2 hot dogs Especial Casa ou 2 X Meia Divina e refrigerante de 2 litros</p><small>Serve 2 pessoas</small><a class="mini js-pedir" data-n="Combo 4" href="#" target="_blank" rel="noopener">Pedir</a></li></ul></div>
+  </div>
+</div></section>
 
-<script src="menu-data.js?v=20261207b"></script>
-<script src="app.js?v=20261207b"></script>
+<section id="galeria"><div class="in">
+  <div class="s-head"><div class="s-eye">Direto da chapa</div><h2 class="s-title">GALE<span>RIA</span></h2></div>
+  <div class="gal"><img src="img/f02.webp" alt="Divino Tradicional" loading="lazy"><img src="img/f10.webp" alt="Bacon com queijo" loading="lazy"><img src="img/f09.webp" alt="Mexicano com Doritos" loading="lazy"><img src="img/f17.webp" alt="Triplo 25 cm" loading="lazy"><img src="img/f15.webp" alt="Bacon com queijos" loading="lazy"><img src="img/f20.webp" alt="Frango desfiado" loading="lazy"></div>
+</div></section>
+
+<section id="contato" class="dark"><div class="in">
+  <div class="s-head"><div class="s-eye">Fale com a gente</div><h2 class="s-title">CONTATO</h2></div>
+  <div class="ct">
+    <div class="card"><h3>PEDIDOS</h3><p class="big">(41) 99633-1172</p><p>WhatsApp, todos os dias das 19h às 23h30.</p><a class="btn btn-zap js-wa" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Chamar agora</a></div>
+    <div class="card"><h3>ENDEREÇO</h3><p>R. João Dembinski, 689</p><p>Cidade Industrial, Curitiba/PR</p><a class="btn btn-verm" href="https://www.google.com/maps/search/?api=1&query=R.%20Jo%C3%A3o%20Dembinski%2C%20689%2C%20Cidade%20Industrial%2C%20Curitiba%2C%20PR" target="_blank" rel="noopener">Ver no mapa</a></div>
+    <div class="card"><h3>INSTAGRAM</h3><p class="big">@divinavina_dog</p><p>Novidades e fotos dos lanches.</p><a class="btn btn-amar" href="https://www.instagram.com/divinavina_dog/" target="_blank" rel="noopener">Abrir Instagram</a></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <img src="img/logo-900.png" alt="Divina Vina Dog" width="102" height="56">
+  <div class="fl"><a href="#lanches">Lanches</a><a href="#delivery">Delivery</a><a href="#ponto">Ponto fixo</a><a href="#cardapio">Cardápio</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a></div>
+  <div class="fc">Divina Vina Dog. R. João Dembinski, 689, Cidade Industrial, Curitiba/PR. Todos os dias, das 19h às 23h30.</div>
+</div></footer>
+
+<a class="wa-float js-wa" href="#" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+
+<script>
+(function(){
+  var base='https://wa.me/5541996331172?text=Ol%C3%A1%2C%20Divina%20Vina%20Dog%21%20Quero%20fazer%20um%20pedido.',num='5541996331172';
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href=base;});
+  document.querySelectorAll('.js-pedir').forEach(function(a){
+    a.href='https://wa.me/'+num+'?text='+encodeURIComponent('Olá, Divina Vina Dog! Quero pedir: '+a.getAttribute('data-n')+'.');
+  });
+  var b=document.getElementById('burger'),l=document.getElementById('links');
+  b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  l.addEventListener('click',function(e){if(e.target.closest('a')){l.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+
+  var car=document.getElementById('car'),dots=document.getElementById('dots');
+  var its=car.children,n=its.length;
+  function step(){return its[0].getBoundingClientRect().width+parseFloat(getComputedStyle(car).columnGap||16);}
+  function pages(){return Math.max(1,Math.round((car.scrollWidth-car.clientWidth)/step())+1);}
+  function build(){var c=pages();dots.innerHTML='';for(var i=0;i<c;i++){dots.appendChild(document.createElement('i'));}dotsUpd();}
+  function go(d){car.scrollBy({left:d*step(),behavior:'smooth'});}
+  document.getElementById('cprev').addEventListener('click',function(){go(-1);});
+  document.getElementById('cnext').addEventListener('click',function(){go(1);});
+  car.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+  function dotsUpd(){var i=Math.min(dots.children.length-1,Math.round(car.scrollLeft/step()));[].forEach.call(dots.children,function(d,k){d.className=k===i?'on':'';});}
+  car.addEventListener('scroll',dotsUpd,{passive:true});window.addEventListener('resize',build);build();
+
+  /* abertura: quadros do video controlados pelo scroll */
+  var intro=document.getElementById('topo'),stick=document.getElementById('stick'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  var t0=document.getElementById('t0'),t1=document.getElementById('t1'),st=document.getElementById('stage'),hint=document.getElementById('hint');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){document.documentElement.classList.add('rm');document.body.classList.add('rm');}
+  else{
+    var N=94,portrait=window.innerWidth<window.innerHeight,pre=portrait?'m':'d',frames=[],cur=-1,want=0;
+    function pad(i){return ('00'+(i+1)).slice(-3);}
+    function fit(){var r=window.devicePixelRatio||1,w=stick.clientWidth,h=stick.clientHeight;cv.width=Math.round(w*Math.min(r,2));cv.height=Math.round(h*Math.min(r,2));cur=-1;draw();}
+    function ok(f){return f&&f.complete&&f.naturalWidth;}
+    function put(f,a,cw,ch){var sc=portrait?Math.max(cw/f.naturalWidth,ch/f.naturalHeight):Math.min(cw/f.naturalWidth,ch/f.naturalHeight)*0.8,w=f.naturalWidth*sc,h=f.naturalHeight*sc;ctx.globalAlpha=a;ctx.drawImage(f,(cw-w)/2,(ch-h)/2,w,h);}
+    function draw(){
+      var pos=want,i=Math.floor(pos),fr=pos-i,key=i+':'+fr.toFixed(2);if(key===cur)return;
+      var f=frames[i];if(!ok(f)){for(var k=i;k>=0;k--){if(ok(frames[k])){f=frames[k];break;}}}
+      if(!ok(f))return;cur=key;
+      var cw=cv.width,ch=cv.height;ctx.globalAlpha=1;ctx.fillStyle=portrait?'#DCD4BF':'#EAE2C9';ctx.fillRect(0,0,cw,ch);put(f,1,cw,ch);
+      var g=frames[Math.min(N-1,i+1)];if(fr>0.02&&i<N-1&&ok(g))put(g,fr,cw,ch);
+      ctx.globalAlpha=1;
+      if(!portrait){
+        var sc=Math.min(cw/f.naturalWidth,ch/f.naturalHeight)*0.8,w=f.naturalWidth*sc,h=f.naturalHeight*sc,x=(cw-w)/2,y=(ch-h)/2,bx=w*0.14,by=h*0.14;
+        ctx.globalCompositeOperation='destination-out';
+        var gr=function(x0,y0,x1,y1,rx,ry,rw,rh){var g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh);};
+        gr(x,0,x+bx,0,x,y,bx,h);gr(x+w,0,x+w-bx,0,x+w-bx,y,bx,h);gr(0,y,0,y+by,x,y,w,by);gr(0,y+h,0,y+h-by,x,y+h-by,w,by);
+        ctx.globalCompositeOperation='source-over';
+      }
+    }
+    function load(i){var im=new Image();im.onload=function(){if(i===want||cur<0)draw();};im.src='img/vd/'+pre+pad(i)+'.webp';frames[i]=im;}
+    load(0);for(var q=1;q<N;q++){load(q);}
+    function clamp(x){return Math.min(1,Math.max(0,x));}
+    function back(x){var c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+    var target=0,sm=0,run=false;
+    function readP(){var r=intro.getBoundingClientRect(),span=intro.offsetHeight-stick.offsetHeight;return clamp(-r.top/span);}
+    function render(p){
+      want=clamp(p/0.68)*(N-1);draw();
+      var cvo=1-clamp((p-0.7)/0.14);cv.style.opacity=cvo;cv.style.transform='scale('+(1+0.04*clamp((p-0.7)/0.3)).toFixed(3)+')';
+      var a0=1-clamp((p-0.05)/0.14);t0.style.opacity=a0;t0.style.pointerEvents=a0>0.4?'auto':'none';
+      var q1=clamp((p-0.72)/0.28),a1=clamp((p-0.72)/0.1);
+      t1.style.opacity=a1;t1.style.pointerEvents=a1>0.5?'auto':'none';t1.classList.toggle('on',a1>0.5);
+      st.style.setProperty('--hy',(-34*(1-back(clamp(q1/0.75)))).toFixed(2)+'%');
+      st.style.setProperty('--bs',(0.94+0.06*clamp(q1/0.6)).toFixed(3));
+      st.style.setProperty('--g',(0.9*clamp((q1-0.6)/0.4)).toFixed(2));
+      hint.style.opacity=Math.max(0,1-p*8);
+    }
+    function tick(){
+      var d=target-sm;
+      if(Math.abs(d)<0.0004){sm=target;run=false;render(sm);return;}
+      sm+=d*0.085;render(sm);requestAnimationFrame(tick);
+    }
+    function upd(){target=readP();if(!run){run=true;requestAnimationFrame(tick);}}
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',function(){fit();upd();});
+    fit();sm=target=readP();render(sm);
+  }
+
+})();
+</script>
+
 </body>
 </html>

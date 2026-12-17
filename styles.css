@@ -229,3 +229,15 @@ details.prev summary{cursor:pointer;font-weight:600;color:var(--vinho)}
 .det-3d[disabled]{opacity:.8}
 .ar-btn{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 14px;background:var(--amarelo);color:var(--vinho);border:1px solid var(--vinho);border-radius:var(--r);font:800 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .mv-load{position:absolute;left:0;right:0;top:46%;text-align:center;color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+
+/* molhos: seletor de tamanho */
+.seg.sz{margin-top:8px}
+.seg.sz button{padding:9px 6px;font-size:13px;cursor:pointer}
+/* adicionais no detalhe */
+.adds{margin-top:8px;border:1px solid var(--linha);border-radius:var(--r);background:var(--papel)}
+.addon{display:flex;align-items:center;gap:12px;padding:11px 12px;cursor:pointer;font-size:15px;color:var(--tinta)}
+.addon+.addon{border-top:1px solid var(--linha)}
+.addon input{width:20px;height:20px;margin:0;accent-color:var(--fram);flex:none}
+.addon .an{flex:1}
+.addon .ap{font-weight:700;color:var(--vinho);white-space:nowrap}
+.line .nm small.ladd{color:var(--fram);font-weight:600}

@@ -13,7 +13,8 @@ function kId(k){return String(k).split(/[@#]/)[0]}
 function kSize(k){var a=String(k).split('#')[0].split('@');return a[1]||''}
 function kAdds(k){var a=String(k).split('#');return a[1]?a[1].split(',').map(Number):[]}
 function itemOf(k){return byId[kId(k)]}
-function addsFor(m){return m.id===47?ADDS.concat(ADDS_BURG):(m.cat==='Pratos'?ADDS:[])}
+var ADDS_VINA=[['Vina',3]];
+function addsFor(m){return m.id===47?ADDS.concat(ADDS_BURG,ADDS_VINA):(m.cat==='Pratos'?ADDS.concat(ADDS_VINA):[])}
 function addPrice(m,i){return addsFor(m)[i][1]}
 function addLabel(m,i){var a=addsFor(m)[i];return a[0]+(a[1]?' (+'+brl(a[1])+')':' (grátis)')}
 function unitPrice(k){var m=itemOf(k),p=m.price,sz=kSize(k);if(sz&&m.sizes){m.sizes.forEach(function(x){if(x.por===sz)p=x.price})}kAdds(k).forEach(function(i){p+=addPrice(m,i)});return p}

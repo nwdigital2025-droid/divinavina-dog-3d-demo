@@ -28,7 +28,7 @@ var view=null;                                // 'cart' | 'detail' | null
 Object.keys(cart).forEach(function(k){if(!itemOf(k)||!(cart[k].q>0))delete cart[k]});
 
 function label(m){return m.name+(m.por?' ('+m.por+')':'')}
-function photo(m,t){return 'fotos/'+(m.id<10?'0':'')+m.id+(t?'-t':'')+'.webp'}
+function photo(m,t){return 'fotos/'+(m.id<10?'0':'')+m.id+(m.id>=48&&m.id<=58?'-f2':'')+(t?'-t':'')+'.webp'}
 function isDrink(m){return m.cat==='Bebidas'}
 
 /* ---------- topo / rodapé ---------- */
